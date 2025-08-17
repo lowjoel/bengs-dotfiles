@@ -1,19 +1,3 @@
-local map = function(input, callback)
-  local output = {}
-
-  if type(input) == "table" then
-    for key, value in pairs(input) do
-      table.insert(output, callback(value, key))
-    end
-  else
-    for value in input do
-      table.insert(output, callback(value))
-    end
-  end
-
-  return output
-end
-
 vim.g.loaded_node_provider = 0
 vim.g.loaded_perl_provider = 0
 vim.g.loaded_python3_provider = 0
@@ -74,8 +58,8 @@ require("lazy").setup({
     },
   },
   {
-    "thebengeu/eyeliner.nvim",
-    config = function()
+    "jinh0/eyeliner.nvim",
+    init = function()
       local add_bold_and_underline = function(name)
         vim.api.nvim_set_hl(0, name, {
           bold = true,
@@ -155,42 +139,27 @@ require("lazy").setup({
             exclude = "acdghijklrx",
           },
         },
+        search = {
+          enabled = true,
+        },
       },
     },
   },
   {
+    "chrishrb/gx.nvim",
+    keys = {
+      { "gX", "<cmd>Browse<cr>", desc = "Browse", mode = { "n", "x" } },
+    },
+    opts = {},
+  },
+  {
     "echasnovski/mini.ai",
     event = "VeryLazy",
-    opts = function()
-      local ai = require("mini.ai")
-
-      return {
-        custom_textobjects = {
-          d = ai.gen_spec.treesitter(
-            { a = "@function.outer", i = "@function.inner" },
-            {}
-          ),
-        },
-      }
-    end,
   },
   {
     "echasnovski/mini.move",
     keys = function()
-      local keys = {
-        {
-          "[e",
-          function()
-            require("mini.move").move_line("up")
-          end,
-        },
-        {
-          "]e",
-          function()
-            require("mini.move").move_line("down")
-          end,
-        },
-      }
+      local keys = {}
 
       for key, direction in pairs({
         h = "Left",
@@ -224,6 +193,38 @@ require("lazy").setup({
     },
   },
   {
+    "echasnovski/mini.operators",
+    keys = {
+      { "gR", desc = "Replace operator" },
+      { "gR", desc = "Replace selection", mode = "x" },
+      { "gRR", desc = "Replace line" },
+      { "gS", desc = "Sort operator" },
+      { "gS", desc = "Sort selection", mode = "x" },
+      { "gSS", desc = "Sort line" },
+      { "gx", desc = "Exchange operator" },
+      { "gx", desc = "Exchange selection", mode = "x" },
+      { "gxx", desc = "Exchange line" },
+    },
+    opts = {
+      exchange = {
+        prefix = "gx",
+      },
+      replace = {
+        prefix = "gR",
+      },
+      sort = {
+        func = function(content)
+          return MiniOperators.default_sort_func(content, {
+            compare_fun = function(a, b)
+              return vim.fn.tolower(a) < vim.fn.tolower(b)
+            end,
+          })
+        end,
+        prefix = "gS",
+      },
+    },
+  },
+  {
     "echasnovski/mini.surround",
     keys = {
       { "gsa", mode = { "n", "x" } },
@@ -247,14 +248,47 @@ require("lazy").setup({
     },
   },
   {
+    "kevinhwang91/nvim-hlslens",
+    keys = {
+      { "/" },
+      { "?" },
+      {
+        "n",
+        "<cmd>execute('normal! ' . v:count1 . 'n')<cr><cmd>lua require('hlslens').start()<cr>",
+      },
+      {
+        "N",
+        "<cmd>execute('normal! ' . v:count1 . 'N')<cr><cmd>lua require('hlslens').start()<cr>",
+      },
+      { "*", "*<cmd>lua require('hlslens').start()<cr>" },
+      { "#", "#<cmd>lua require('hlslens').start()<cr>" },
+      {
+        "g*",
+        "g*<cmd>lua require('hlslens').start()<cr>",
+        desc = "Search word forward",
+      },
+      {
+        "g#",
+        "g#<cmd>lua require('hlslens').start()<cr>",
+        desc = "Search word backward",
+      },
+    },
+    opts = {
+      calm_down = true,
+    },
+  },
+  {
     "chrisgrieser/nvim-spider",
-    keys = map({ "b", "e", "ge", "w" }, function(key)
-      return {
-        key,
-        "<Cmd>lua require('spider').motion('" .. key .. "')<CR>",
-        mode = { "n", "o", "x" },
-      }
-    end),
+    keys = vim
+      .iter({ "b", "e", "ge", "w" })
+      :map(function(key)
+        return {
+          key,
+          "<cmd>lua require('spider').motion('" .. key .. "')<cr>",
+          mode = { "n", "o", "x" },
+        }
+      end)
+      :totable(),
   },
   {
     "nvim-treesitter/nvim-treesitter",
@@ -285,40 +319,39 @@ require("lazy").setup({
   },
   {
     "chrisgrieser/nvim-various-textobjs",
-    keys = map({
-      iS = { "inner", "subword" },
-      aS = { "outer", "subword" },
-      C = { "toNextClosingBracket" },
-      Q = { "toNextQuotationMark" },
-      gG = { "entireBuffer" },
-      i_ = { "inner", "lineCharacterwise" },
-      a_ = { "outer", "lineCharacterwise" },
-      iv = { "inner", "value" },
-      av = { "outer", "value" },
-      ik = { "inner", "key" },
-      ak = { "outer", "key" },
-    }, function(textobj, lhs)
-      return {
-        lhs,
-        "<Cmd>lua require('various-textobjs')."
-          .. textobj[#textobj]
-          .. "("
-          .. (#textobj == 2 and "'" .. textobj[1] .. "'" or "")
-          .. ")<CR>",
-        mode = { "o", "x" },
-      }
-    end),
+    keys = vim
+      .iter({
+        iS = { "inner", "subword" },
+        aS = { "outer", "subword" },
+        C = { "toNextClosingBracket" },
+        Q = { "toNextQuotationMark" },
+        gG = { "entireBuffer" },
+        i_ = { "inner", "lineCharacterwise" },
+        a_ = { "outer", "lineCharacterwise" },
+        iv = { "inner", "value" },
+        av = { "outer", "value" },
+        ik = { "inner", "key" },
+        ak = { "outer", "key" },
+      })
+      :map(function(lhs, textobj)
+        return {
+          lhs,
+          "<cmd>lua require('various-textobjs')."
+            .. textobj[#textobj]
+            .. "("
+            .. (#textobj == 2 and "'" .. textobj[1] .. "'" or "")
+            .. ")<cr>",
+          desc = table.concat(textobj, " "),
+          mode = { "o", "x" },
+        }
+      end)
+      :totable(),
     opts = {
-      useDefaultKeymaps = false,
+      useDefaults = false,
     },
   },
   {
     "gbprod/substitute.nvim",
-    opts = {
-      on_substitute = function()
-        require("yanky.integration").substitute()
-      end,
-    },
     keys = {
       {
         "x",
@@ -346,26 +379,50 @@ require("lazy").setup({
         mode = "x",
       },
     },
+    opts = {
+      on_substitute = function()
+        require("yanky.integration").substitute()
+      end,
+    },
   },
   {
     "kkharji/sqlite.lua",
     lazy = true,
   },
   {
+    "Goose97/timber.nvim",
+    ft = {
+      "go",
+      "lua",
+      "typescript",
+    },
+    opts = {},
+  },
+  {
     "Wansmer/treesj",
     keys = {
-      { "J", "<Cmd>TSJToggle<CR>" },
+      { "J", "<cmd>TSJToggle<cr>" },
     },
     opts = {
+      max_join_length = 1000,
       use_default_keymaps = false,
     },
   },
   {
-    "vscode-neovim/vscode-multi-cursor.nvim",
-    event = "VeryLazy",
+    "aaronik/treewalker.nvim",
+    keys = {
+      { "<C-A-h>", "<cmd>Treewalker SwapLeft<cr>" },
+      { "<C-A-j>", "<cmd>Treewalker SwapDown<cr>" },
+      { "<C-A-k>", "<cmd>Treewalker SwapUp<cr>" },
+      { "<C-A-l>", "<cmd>Treewalker SwapRight<cr>" },
+      { "<C-S-h>", "<cmd>Treewalker Left<cr>", mode = { "n", "x" } },
+      { "<C-S-j>", "<cmd>Treewalker Down<cr>", mode = { "n", "x" } },
+      { "<C-S-k>", "<cmd>Treewalker Up<cr>", mode = { "n", "x" } },
+      { "<C-S-l>", "<cmd>Treewalker Right<cr>", mode = { "n", "x" } },
+    },
   },
   {
-    "andymass/vim-matchup",
+    "vscode-neovim/vscode-multi-cursor.nvim",
     event = "VeryLazy",
   },
   {
@@ -397,6 +454,9 @@ require("lazy").setup({
       ring = {
         storage = "sqlite",
       },
+      system_clipboard = {
+        sync_with_ring = false,
+      },
     },
   },
 }, {
@@ -415,17 +475,20 @@ require("lazy").setup({
 })
 
 vim.api.nvim_create_user_command("LazyPlugins", function()
-  local plugins = map(require("lazy").plugins(), function(plugin)
-    return plugin.name
-  end)
+  local plugins = vim
+    .iter(require("lazy").plugins())
+    :map(function(plugin)
+      return plugin.name
+    end)
+    :totable()
 
   table.sort(plugins)
 
-  print(table.concat(plugins, ", "))
+  print(table.concat(plugins, "\n"))
 end, {})
 
-vim.keymap.set("n", "<C-r>", "<Cmd>silent redo<CR>")
-vim.keymap.set("n", "u", "<Cmd>silent undo<CR>")
+vim.keymap.set("n", "<C-r>", "<cmd>silent redo<cr>")
+vim.keymap.set("n", "u", "<cmd>silent undo<cr>")
 
 vim.keymap.set("n", "[<Space>", function()
   vim.fn.append(vim.fn.line(".") - 1, "")
@@ -444,10 +507,14 @@ end, { expr = true })
 -- https://nanotipsforvim.prose.sh/repeated-v-in-visual-line-mode
 vim.keymap.set("x", "V", "j")
 
-vim.keymap.set({ "n", "x" }, "<Space>", function()
-  require("vscode-neovim").action("vspacecode.space")
+vim.keymap.set({ "n", "x" }, "<leader>", function()
+  require("vscode").action("vspacecode.space")
 end)
 
-vim.keymap.set("n", "<c-/>", function()
-  require("vscode-neovim").action("workbench.action.terminal.toggleTerminal")
+vim.keymap.set("n", "<C-/>", function()
+  require("vscode").action("workbench.action.terminal.toggleTerminal")
+end)
+
+vim.keymap.set("n", "gr", function()
+  require("vscode").action("editor.action.goToReferences")
 end)
