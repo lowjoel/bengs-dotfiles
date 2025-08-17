@@ -92,6 +92,7 @@
   "terminal.integrated.mouseWheelZoom": true,
   "typescript.updateImportsOnFileMove.enabled": "always",
   "vscode-neovim.editorLangIdExclusions": ["magit"],
+  "vscode-neovim.NVIM_APPNAME": "vscode-neovim",
   "vscode-neovim.useWSL": true,
   "vspacecode.bindingOverrides": [
     {
