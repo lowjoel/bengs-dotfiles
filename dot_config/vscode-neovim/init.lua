@@ -58,30 +58,6 @@ require("lazy").setup({
     },
   },
   {
-    "jinh0/eyeliner.nvim",
-    init = function()
-      local add_bold_and_underline = function(name)
-        vim.api.nvim_set_hl(0, name, {
-          bold = true,
-          fg = vim.api.nvim_get_hl(0, { name = name }).fg,
-          underline = true,
-        })
-      end
-
-      local callback = function()
-        add_bold_and_underline("EyelinerPrimary")
-        add_bold_and_underline("EyelinerSecondary")
-      end
-
-      callback()
-
-      vim.api.nvim_create_autocmd("ColorScheme", {
-        callback = callback,
-      })
-    end,
-    event = "VeryLazy",
-  },
-  {
     "folke/flash.nvim",
     event = "VeryLazy",
     keys = {
@@ -310,7 +286,7 @@ require("lazy").setup({
         "yaml",
       },
       highlight = {
-        enable = true,
+        enable = false,
       },
       indent = {
         enable = true,
@@ -487,8 +463,17 @@ vim.api.nvim_create_user_command("LazyPlugins", function()
   print(table.concat(plugins, "\n"))
 end, {})
 
-vim.keymap.set("n", "<C-r>", "<cmd>silent redo<cr>")
-vim.keymap.set("n", "u", "<cmd>silent undo<cr>")
+vim.keymap.set("n", "<C-r>", function()
+  require("vscode").action("redo")
+end)
+
+vim.keymap.set("n", "<S-h>", function()
+  require("vscode").action("workbench.action.previousEditor")
+end)
+
+vim.keymap.set("n", "<S-l>", function()
+  require("vscode").action("workbench.action.nextEditor")
+end)
 
 vim.keymap.set("n", "[<Space>", function()
   vim.fn.append(vim.fn.line(".") - 1, "")
@@ -503,6 +488,10 @@ end)
 vim.keymap.set("n", "dd", function()
   return vim.fn.getline(".") == "" and '"_dd' or "dd"
 end, { expr = true })
+
+vim.keymap.set("n", "u", function()
+  require("vscode").action("undo")
+end)
 
 -- https://nanotipsforvim.prose.sh/repeated-v-in-visual-line-mode
 vim.keymap.set("x", "V", "j")
