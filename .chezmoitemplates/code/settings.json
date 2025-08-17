@@ -81,7 +81,7 @@
     "worktrees": false
   },
   "lazygit-vscode.autoMaximizeWindow": true,
-  "mise.binPath": "/opt/homebrew/bin/mise",
+  "mise.binPath": "/Users/beng/.local/bin/mise",
   "remote.autoForwardPorts": false,
   "remote.SSH.remotePlatform": {
     "dev-wsl": "linux"
