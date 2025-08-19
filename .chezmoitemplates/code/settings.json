@@ -53,7 +53,7 @@
   "editor.fontSize": 14,
   "editor.formatOnSave": true,
   "editor.lineNumbers": "relative",
-  "editor.minimap.autohide": true,
+  "editor.minimap.autohide": "mouseover",
   "editor.mouseWheelZoom": true,
   "editor.wordWrap": "on",
   "explorer.confirmDelete": false,
