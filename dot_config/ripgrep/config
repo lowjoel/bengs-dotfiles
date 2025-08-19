@@ -1,5 +1,7 @@
 --follow
 --iglob
+!*.worktrees/
+--iglob
 !.git/
 --iglob
 !dist/
