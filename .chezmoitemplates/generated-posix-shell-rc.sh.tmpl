@@ -6,13 +6,13 @@ export CLOUDFLARE_API_TOKEN={{ (joinPath .chezmoi.sourceDir ".secrets.ejson" | e
 export HOMEBREW_GITHUB_API_TOKEN={{ (joinPath .chezmoi.sourceDir ".secrets.ejson" | ejsonDecrypt).github_token_repo }}
 {{- if eq .chezmoi.os "darwin" }}
 {{if eq .chezmoi.arch "arm64" }}
-{{output "/opt/homebrew/bin/brew" "shellenv" "sh"}}
+eval "$(/opt/homebrew/bin/brew shellenv)"
 {{else}}
-{{output "/usr/local/bin/brew" "shellenv" "sh"}}
+eval "$(/usr/local/bin/brew shellenv)"
 {{end}}
 {{end -}}
 {{- if isExecutable "/home/linuxbrew/.linuxbrew/bin/brew" }}
-{{output "/home/linuxbrew/.linuxbrew/bin/brew" "shellenv" "sh"}}
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 {{end}}
 
 {{range $path := .paths -}}
