@@ -160,7 +160,6 @@ brew "postgresql@17", restart_service: :changed, link: true
 brew "proxychains-ng"
 brew "pspg"
 brew "pulumi"
-brew "python@3.11"
 brew "qemu"
 brew "ripgrep"
 brew "ruff"
