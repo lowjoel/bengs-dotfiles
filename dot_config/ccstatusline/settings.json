@@ -1,0 +1,41 @@
+{
+  "version": 3,
+  "lines": [
+    [
+      {
+        "id": "5b43d4d1-07db-41f7-a985-539658788b23",
+        "type": "custom-command",
+        "commandPath": "ccusage statusline",
+        "preserveColors": true
+      },
+      {
+        "id": "4c69edfd-fb7c-4b7f-a91e-0f21baf2c7c6",
+        "type": "git-branch"
+      },
+      {
+        "id": "d965147f-cce2-41f1-bae5-705ce1735ecf",
+        "type": "git-changes"
+      }
+    ],
+    [],
+    []
+  ],
+  "flexMode": "full-minus-40",
+  "compactThreshold": 60,
+  "colorLevel": 3,
+  "defaultSeparator": "|",
+  "inheritSeparatorColors": false,
+  "overrideForegroundColor": "white",
+  "globalBold": false,
+  "powerline": {
+    "enabled": false,
+    "separators": [
+      ""
+    ],
+    "separatorInvertBackground": [
+      false
+    ],
+    "startCaps": [],
+    "endCaps": []
+  }
+}

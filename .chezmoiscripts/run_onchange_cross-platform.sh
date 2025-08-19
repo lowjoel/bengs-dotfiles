@@ -38,6 +38,8 @@ uv tool install visidata
 npm install --global \
   @anthropic-ai/claude-code \
   ccmanager \
+  ccstatusline \
+  ccusage \
   codebuff \
   codemod \
   npm-check-updates \

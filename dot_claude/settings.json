@@ -7,12 +7,20 @@
       "Bash(grep:*)",
       "Bash(ls:*)",
       "Bash(mkdir:*)",
+      "Bash(npm:*)",
+      "Bash(npx:*)",
       "Bash(pnpm:*)",
       "Bash(rg:*)",
       "Edit",
       "Read(~/repos/**)",
       "Read(~/supabase/**)",
-      "Read(~/thebengeu/**)"
+      "Read(~/thebengeu/**)",
+      "Task"
     ]
+  },
+  "statusLine": {
+    "command": "ccstatusline",
+    "padding": 0,
+    "type": "command"
   }
 }
