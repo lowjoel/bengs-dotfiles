@@ -63,7 +63,6 @@ aliases: {
 	ms:  "\(m) studio"
 	n:   "nvim"
 	ni:  "npm install"
-	npr: "nix profile remove"
 	os:  #"export COMMAND="$(op signin)"; test -n "$COMMAND" && eval $COMMAND && export OP_TIME=$(date +%s)"#
 	p:   "pnpm"
 	pc:  "supa-admin-cli"
@@ -150,6 +149,7 @@ aliases: {
 			aar: "sudo apt autoremove"
 			ai:  "sudo apt install"
 			ar:  "sudo apt remove"
+			npr: "nix profile remove"
 			ns:  "nix search nixpkgs"
 			te:  "trash-empty -f"
 			tg:  "PIP_REQUIRE_VIRTUALENV=false topgrade"
@@ -309,9 +309,6 @@ if strings.HasSuffix(_hostname, "-wsl") {
 }
 paths: list.Concat([{
 	darwin: [
-		"~/Library/Python/3.11/bin",
-		"~/Library/Python/3.12/bin",
-		"/opt/homebrew/opt/curl/bin",
 		"/usr/local/bin",
 	]
 	linux: list.Concat([_wsl_paths, [
@@ -323,7 +320,6 @@ paths: list.Concat([{
 		"/usr/bin",
 	]
 }[_os], [
-	"$PNPM_HOME",
 	"~/.cargo/bin",
 	"~/.config/emacs/bin",
 	"~/.krew/bin",
