@@ -87,6 +87,7 @@
     "dev-wsl": "linux"
   },
   "remote.SSH.useLocalServer": false,
+  "security.promptForLocalFileProtocolHandling": false,
   "settingsSync.keybindingsPerPlatform": false,
   "terminal.integrated.fontSize": 14,
   "terminal.integrated.mouseWheelZoom": true,
