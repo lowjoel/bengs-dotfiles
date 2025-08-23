@@ -1,7 +1,7 @@
 git:
   branchPrefix: beng/
   paging:
-    externalDiffCommand: difft --color always
+    pager: delta --dark --hyperlinks-file-link-format lazygit-edit://{path}:{line} --paging never
   parseEmoji: true
 gui:
   authorColors:

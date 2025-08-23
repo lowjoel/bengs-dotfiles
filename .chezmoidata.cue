@@ -216,13 +216,15 @@ aliases: {
 	}
 
 	_gitAliases: {
-		d:  "diff"
-		lm: "log-markdown"
-		lp: "log --ext-diff --patch"
-		p:  "pull"
-		P:  "push"
-		rh: "reset --hard HEAD"
-		rv: "remote -v"
+		d:   "diff"
+		dt:  "-c diff.external=difft diff"
+		lm:  "log-markdown"
+		lp:  "log --patch"
+		lpt: "-c diff.external=difft log --ext-diff --patch"
+		p:   "pull"
+		P:   "push"
+		rh:  "reset --hard HEAD"
+		rv:  "remote -v"
 	}
 
 	for gitAlias, command in _gitAliases {
@@ -320,6 +322,7 @@ paths: list.Concat([{
 		"/usr/bin",
 	]
 }[_os], [
+	"$PNPM_HOME",
 	"~/.cargo/bin",
 	"~/.config/emacs/bin",
 	"~/.krew/bin",

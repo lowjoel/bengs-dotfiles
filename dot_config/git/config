@@ -31,6 +31,9 @@
 [credential "https://github.com"]
 	helper = !gh auth git-credential
 [delta]
+	hyperlinks = true
+	hyperlinks-file-link-format = "cursor://file/{path}:{line}"
+	line-numbers = true
 	navigate = true
 	minus-emph-style = normal "#3E4B6B"
 	minus-style = normal "#443244"
@@ -39,7 +42,6 @@
 [diff]
 	algorithm = histogram
 	colorMoved = dimmed-zebra
-	external = difft --color=always
 	mnemonicPrefix = true
 	renames = true
 [fetch]
