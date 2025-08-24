@@ -93,7 +93,7 @@ for key, bundle_id_and_args in pairs({
   w = WEZTERM_BUNDLE_ID,
   x = "org.mozilla.firefox",
   y = "com.spotify.client",
-  z = "com.neovide.neovide",
+  z = "dev.zed.Zed",
 }) do
   setup_app_hotkey(bundle_id_and_args, key, { "ctrl", "option", "shift" })
 end
@@ -159,7 +159,7 @@ for key, bundle_id_and_args in pairs({
   w = { WEZTERM_BUNDLE_ID },
   x = { "org.mozilla.firefox", "l" },
   y = { "com.spotify.client", "k" },
-  z = { "com.neovide.neovide", "p" },
+  z = { "dev.zed.Zed", "p" },
 }) do
   local bundle_id = bundle_id_and_args.bundle_id or bundle_id_and_args[1]
   local key_on_focus = bundle_id_and_args.key_on_focus
