@@ -1,0 +1,24 @@
+[
+  {
+    "command": "lazygit",
+    "hide": "on_success",
+    "label": "lazygit",
+    "reveal_target": "center",
+    "shell": {
+      "program": "sh"
+    }
+  },
+  {
+    "args": [
+      "--filter",
+      "\"$ZED_RELATIVE_FILE\""
+    ],
+    "command": "lazygit",
+    "hide": "on_success",
+    "label": "lazygit file",
+    "reveal_target": "center",
+    "shell": {
+      "program": "sh"
+    }
+  }
+]

@@ -19,7 +19,7 @@
   "theme": {
     "dark": "Catppuccin Mocha",
     "light": "Catppuccin Latte",
-    "mode": "system"
+    "mode": "dark"
   },
   "vim": {
     "use_smartcase_find": true

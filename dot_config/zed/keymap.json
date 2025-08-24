@@ -28,6 +28,23 @@
   },
   {
     "bindings": {
+      "space g f": [
+        "task::Spawn",
+        {
+          "task_name": "lazygit file"
+        }
+      ],
+      "space g g": [
+        "task::Spawn",
+        {
+          "task_name": "lazygit"
+        }
+      ]
+    },
+    "context": "vim_mode == normal && !menu"
+  },
+  {
+    "bindings": {
       "s": "vim::PushSneak",
       "shift-s": "vim::PushSneakBackward"
     },
