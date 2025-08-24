@@ -1,9 +1,21 @@
 {
+  "buffer_font_fallbacks": [
+    "Symbols Nerd Font"
+  ],
   "buffer_font_family": "Berkeley Mono",
-  "buffer_font_size": 14,
+  "buffer_font_features": {
+    "calt": false,
+    "ss02": true,
+    "ss04": true
+  },
+  "buffer_font_size": 19,
+  "buffer_font_weight": 500,
+  "buffer_line_height": "standard",
   "icon_theme": "Catppuccin Mocha",
   "indent_guides": {
-    "coloring": "indent_aware"
+    "active_line_width": 3,
+    "coloring": "indent_aware",
+    "line_width": 2
   },
   "relative_line_numbers": true,
   "tab_bar": {
@@ -14,7 +26,9 @@
     "git_status": true
   },
   "terminal": {
-    "font_family": "MonoLisaVariable Nerd Font"
+    "font_family": "MonoLisaVariable Nerd Font",
+    "font_size": 17,
+    "line_height": "standard"
   },
   "theme": {
     "dark": "Catppuccin Mocha",
