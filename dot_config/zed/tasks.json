@@ -6,19 +6,40 @@
     "reveal_target": "center",
     "shell": {
       "program": "sh"
-    }
+    },
+    "use_new_terminal": true
   },
   {
-    "args": [
-      "--filter",
-      "\"$ZED_RELATIVE_FILE\""
-    ],
+    "args": ["--filter", "$ZED_RELATIVE_FILE"],
     "command": "lazygit",
     "hide": "on_success",
     "label": "lazygit file",
     "reveal_target": "center",
     "shell": {
       "program": "sh"
-    }
+    },
+    "use_new_terminal": true
+  },
+  {
+    "args": ["$(tv files)"],
+    "command": "zed",
+    "hide": "on_success",
+    "label": "tv files",
+    "reveal_target": "center",
+    "shell": {
+      "program": "sh"
+    },
+    "use_new_terminal": true
+  },
+  {
+    "args": ["$(tv text)"],
+    "command": "zed",
+    "hide": "on_success",
+    "label": "tv text",
+    "reveal_target": "center",
+    "shell": {
+      "program": "sh"
+    },
+    "use_new_terminal": true
   }
 ]

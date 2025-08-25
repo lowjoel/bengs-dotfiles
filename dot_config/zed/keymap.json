@@ -13,9 +13,10 @@
       "ctrl-h": "workspace::ActivatePaneLeft",
       "ctrl-j": "workspace::ActivatePaneDown",
       "ctrl-k": "workspace::ActivatePaneUp",
-      "ctrl-l": "workspace::ActivatePaneRight"
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "ctrl-s": "workspace::Save"
     },
-    "context": "Editor"
+    "context": "Editor && !menu"
   },
   {
     "bindings": {
@@ -28,6 +29,15 @@
   },
   {
     "bindings": {
+      "shift-h": "pane::ActivatePreviousItem",
+      "shift-l": "pane::ActivateNextItem",
+      "space /": [
+        "task::Spawn",
+        {
+          "task_name": "tv text"
+        }
+      ],
+      "space b d": "pane::CloseActiveItem",
       "space g f": [
         "task::Spawn",
         {
@@ -38,6 +48,12 @@
         "task::Spawn",
         {
           "task_name": "lazygit"
+        }
+      ],
+      "space space": [
+        "task::Spawn",
+        {
+          "task_name": "tv files"
         }
       ]
     },
