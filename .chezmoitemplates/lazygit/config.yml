@@ -1,5 +1,12 @@
 git:
+  branchLogCmd: git log --color=always --no-merges --pretty='%Cgreen%ad%Creset %aN%n%B' --topo-order {{ "{{branchName}}" }}
   branchPrefix: beng/
+  log:
+    showGraph: never
+  mainBranches:
+    - develop
+    - main
+    - master
   paging:
     pager: delta --dark --hyperlinks-file-link-format lazygit-edit://{path}:{line} --paging never
   parseEmoji: true
@@ -26,17 +33,19 @@ gui:
     renovate[bot]: black
   branchColorPatterns:
     ^beng/: red
+  commitAuthorLongLength: 2
   commitHashLength: 0
+  enlargedSideViewLocation: top
   expandFocusedSidePanel: true
   nerdFontsVersion: "3"
   scrollHeight: 10
   showBottomLine: false
+  showDivergenceFromBaseBranch: arrowAndNumber
   showNumstatInFilesView: true
   skipDiscardChangeWarning: true
   skipNoStagedFilesWarning: true
   skipRewordInEditorWarning: true
   skipStashWarning: true
-  showDivergenceFromBaseBranch: arrowAndNumber
   switchTabsWithPanelJumpKeys: true
 notARepository: quit
 os:

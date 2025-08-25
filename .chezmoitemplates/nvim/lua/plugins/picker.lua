@@ -51,7 +51,8 @@ local delta_diffview_git_picker = function(picker)
       git_command = {
         "git",
         "log",
-        "--pretty=%h %ah|%s",
+        "--pretty=%h %ad|%s",
+        "--topo-order",
         unpack(
           picker == "bcommits" and { "--follow" }
             or (
@@ -69,7 +70,7 @@ local delta_diffview_git_picker = function(picker)
           return {
             "git",
             "show",
-            "--pretty=%Cgreen%ah%Creset %aN%n%n%B",
+            "--pretty=%Cgreen%ad%Creset %aN%n%n%B",
             entry.value,
             unpack(is_bcommits and { "--", entry.current_file } or {}),
           }
