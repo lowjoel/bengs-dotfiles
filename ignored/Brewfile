@@ -239,7 +239,6 @@ cask "appcleaner"
 cask "aptakube"
 cask "aqua-voice"
 cask "balenaetcher"
-cask "bartender"
 cask "betterdisplay"
 cask "bettertouchtool"
 cask "capacities"
@@ -347,6 +346,7 @@ cask "zoom"
 mas "1Password for Safari", id: 1569813296
 mas "24 Hour Wallpaper", id: 1226087575
 mas "Amphetamine", id: 937984704
+mas "Barbee", id: 1548711022
 mas "Calca", id: 635758264
 mas "Day One", id: 1055511498
 mas "Drafts", id: 1435957248
@@ -397,6 +397,7 @@ vscode "jacobdufault.fuzzy-search"
 vscode "jdinhlife.gruvbox"
 vscode "kahole.magit"
 vscode "meganrogge.template-string-converter"
+vscode "mikestead.dotenv"
 vscode "monokai.theme-monokai-pro-vscode"
 vscode "ms-azuretools.vscode-containers"
 vscode "ms-python.debugpy"
@@ -415,6 +416,7 @@ vscode "tompollak.lazygit-vscode"
 vscode "traycer.traycer-vscode"
 vscode "uloco.theme-bluloco-dark"
 vscode "usernamehw.errorlens"
+vscode "vscode-icons-team.vscode-icons"
 vscode "vspacecode.vspacecode"
 vscode "vspacecode.whichkey"
 vscode "wakatime.vscode-wakatime"
