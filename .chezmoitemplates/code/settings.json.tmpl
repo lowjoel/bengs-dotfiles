@@ -1,4 +1,4 @@
-{{- $settings := include (print . "/Code/User/settings.json") | fromJson -}}
+{{- $settings := include (print . "/User/settings.json") | fromJson -}}
 {{- $colorTheme := index $settings "workbench.colorTheme" -}}
 {{- $iconTheme := index $settings "workbench.iconTheme" -}}
 {{- includeTemplate "code/settings.json" | replaceAllRegex "(colorTheme\": \")" (print "${1}" $colorTheme) | replaceAllRegex "(iconTheme\": \")" (print "${1}" $iconTheme) -}}
