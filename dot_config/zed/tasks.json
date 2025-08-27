@@ -5,7 +5,7 @@
     "label": "lazygit",
     "reveal_target": "center",
     "shell": {
-      "program": "sh"
+      "program": "dash"
     },
     "use_new_terminal": true
   },
@@ -16,29 +16,27 @@
     "label": "lazygit file",
     "reveal_target": "center",
     "shell": {
-      "program": "sh"
+      "program": "dash"
     },
     "use_new_terminal": true
   },
   {
-    "args": ["$(tv files)"],
-    "command": "zed",
+    "command": "tv files | gxargs --delimiter '\n' --no-run-if-empty zed",
     "hide": "on_success",
     "label": "tv files",
     "reveal_target": "center",
     "shell": {
-      "program": "sh"
+      "program": "dash"
     },
     "use_new_terminal": true
   },
   {
-    "args": ["$(tv text)"],
-    "command": "zed",
+    "command": "tv text | gxargs --delimiter '\n' --no-run-if-empty zed",
     "hide": "on_success",
     "label": "tv text",
     "reveal_target": "center",
     "shell": {
-      "program": "sh"
+      "program": "dash"
     },
     "use_new_terminal": true
   }
