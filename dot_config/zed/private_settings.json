@@ -1,7 +1,11 @@
 {
-  "buffer_font_fallbacks": [
-    "Symbols Nerd Font"
-  ],
+  "agent": {
+    "inline_assistant_model": {
+      "provider": "zed.dev",
+      "model": "claude-sonnet-4-thinking"
+    }
+  },
+  "buffer_font_fallbacks": ["Symbols Nerd Font"],
   "buffer_font_family": "Berkeley Mono",
   "buffer_font_features": {
     "calt": false,
@@ -11,6 +15,12 @@
   "buffer_font_size": 19,
   "buffer_font_weight": 500,
   "buffer_line_height": "standard",
+  "edit_predictions": {
+    "mode": "eager"
+  },
+  "features": {
+    "edit_prediction_provider": "zed"
+  },
   "icon_theme": "Catppuccin Mocha",
   "indent_guides": {
     "active_line_width": 3,
