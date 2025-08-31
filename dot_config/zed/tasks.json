@@ -1,6 +1,9 @@
 [
   {
     "command": "lazygit",
+    "env": {
+      "EDITOR": "zed --wait"
+    },
     "hide": "on_success",
     "label": "lazygit",
     "reveal_target": "center",
@@ -12,6 +15,9 @@
   {
     "args": ["--filter", "$ZED_RELATIVE_FILE"],
     "command": "lazygit",
+    "env": {
+      "EDITOR": "zed --wait"
+    },
     "hide": "on_success",
     "label": "lazygit file",
     "reveal_target": "center",

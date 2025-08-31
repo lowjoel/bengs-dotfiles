@@ -36,6 +36,9 @@
     "git_status": true
   },
   "terminal": {
+    "env": {
+      "EDITOR": "zed --wait"
+    },
     "font_family": "MonoLisaVariable Nerd Font",
     "font_size": 17,
     "line_height": "standard"

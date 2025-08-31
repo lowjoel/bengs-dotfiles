@@ -1,3 +1,4 @@
+export EDITOR=${EDITOR:-nvim}
 {{range $environmentVariable, $value := .environmentVariables -}}
 export {{$environmentVariable}}="{{$value}}"
 {{end -}}
