@@ -5,9 +5,15 @@ editors=(
   kiro
   windsurf
 )
-extensions=$(grep ^vscode "${CHEZMOI_SOURCE_DIR}/dot_Brewfile" | grep -Ev 'bierner|github.copilot|ms-azuretools.vscode-containers|ms-python.vscode-pylance|ms-vscode' | cut -d'"' -f2)
+vscode_installed=$(grep ^vscode "${CHEZMOI_SOURCE_DIR}/dot_Brewfile" | grep -Ev 'augment.vscode-augment|configcat.configcat-feature-flags|github.copilot|ms-python.vscode-pylance|ms-python.vscode-python-envs' | cut -d'"' -f2)
 
 for editor in "${editors[@]}"; do
-  echo "${extensions}" | xargs -n1 "${editor}" --install-extension
-  "${editor}" --uninstall-extension vscodevim.vim || true
+  editor_installed=$("${editor}" --list-extensions)
+
+  if [ "${editor}" = windsurf ]; then
+    editor_installed=$(echo "${editor_installed}"; echo enkia.tokyo-night)
+  fi
+
+  comm -23 <(echo "${vscode_installed}") <(echo "${editor_installed}" | sort) | xargs -n1 "${editor}" --install-extension
+  comm -13 <(echo "${vscode_installed}") <(echo "${editor_installed}" | sort) | grep -v anysphere.cursorpyright | xargs -n1 "${editor}" --uninstall-extension
 done
