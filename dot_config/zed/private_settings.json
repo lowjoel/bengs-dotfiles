@@ -15,6 +15,7 @@
   "buffer_font_size": 19,
   "buffer_font_weight": 500,
   "buffer_line_height": "standard",
+  "double_click_in_multibuffer": "open",
   "edit_predictions": {
     "mode": "eager"
   },
@@ -26,6 +27,9 @@
     "active_line_width": 3,
     "coloring": "indent_aware",
     "line_width": 2
+  },
+  "inlay_hints": {
+    "enabled": true
   },
   "relative_line_numbers": true,
   "tab_bar": {

@@ -14,7 +14,9 @@
       "ctrl-j": "workspace::ActivatePaneDown",
       "ctrl-k": "workspace::ActivatePaneUp",
       "ctrl-l": "workspace::ActivatePaneRight",
-      "ctrl-s": "workspace::Save"
+      "ctrl-s": "workspace::Save",
+      "super-[": "pane::GoBack",
+      "super-]": "pane::GoForward"
     },
     "context": "Editor && !menu"
   },
