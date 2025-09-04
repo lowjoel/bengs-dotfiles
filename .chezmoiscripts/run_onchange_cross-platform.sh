@@ -35,14 +35,18 @@ uv tool install tox
 uv tool install virtualenv
 uv tool install visidata
 
-npm install --global \
+pnpm add --global \
   @anthropic-ai/claude-code \
+  @google/gemini-cli \
+  @openai/codex \
+  @vscode/vsce \
   ccmanager \
   ccstatusline \
   ccusage \
   codebuff \
   codemod \
   npm-check-updates \
+  opencode-ai \
   pino-pretty \
   pm2 \
   prettier \
