@@ -270,15 +270,7 @@ return {
     "cenk1cenk2/schema-companion.nvim",
     dependencies = "nvim-lua/plenary.nvim",
     ft = "yaml",
-    opts = function()
-      return {
-        matchers = {
-          require("schema-companion.matchers.kubernetes").setup({
-            version = "master",
-          }),
-        },
-      }
-    end,
+    opts = {},
   },
   {
     "axelvc/template-string.nvim",

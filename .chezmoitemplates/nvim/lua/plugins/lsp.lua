@@ -160,8 +160,23 @@ return {
         false
       opts.servers.vtsls.settings.typescript.inlayHints.parameterTypes.enabled =
         false
-      opts.servers.yamlls =
-        require("schema-companion").setup_client(opts.servers.yamlls)
+      opts.servers.yamlls = require("schema-companion").setup_client(
+        require("schema-companion").adapters.yamlls.setup({
+          sources = {
+            require("schema-companion").sources.matchers.kubernetes.setup({
+              version = "master",
+            }),
+            require("schema-companion").sources.lsp.setup(),
+            require("schema-companion").sources.schemas.setup({
+              {
+                name = "Kubernetes master",
+                uri = "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/master-standalone-strict/all.json",
+              },
+            }),
+          },
+        }),
+        opts.servers.yamlls
+      )
 
       opts.servers = vim.tbl_extend("error", opts.servers, {
         dagger = {},
