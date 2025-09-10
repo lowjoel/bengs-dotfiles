@@ -52,7 +52,7 @@ if [ ! "${CHEZMOI}" = 1 ]; then
     sudo chown -R "${USER}":admin /usr/local/share/icons /usr/local/share/locale
   fi
 
-  HOMEBREW_GITHUB_API_TOKEN="$(ejson decrypt ~/.local/share/chezmoi/.secrets.ejson | jq -r .github_token_repo)" brew bundle install --file ~/.local/share/chezmoi/ignored/Brewfile --no-lock
+  HOMEBREW_GITHUB_API_TOKEN="$(ejson decrypt ~/.local/share/chezmoi/.secrets.ejson | jq -r .github_token_repo)" brew bundle install --file ~/.local/share/chezmoi/dot_Brewfile --no-lock
   brew link --overwrite moreutils
   brew unlink parallel
   brew link --overwrite parallel

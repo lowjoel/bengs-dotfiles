@@ -131,7 +131,7 @@ aliases: {
 			tm:  "\(tns) 0"
 		}
 		darwin: _non_windows & {
-			bbd: "sh -c 'cd ~/.local/share/chezmoi/ignored && brew bundle dump --file Brewfile --force && git diff Brewfile'"
+			bbd: "sh -c 'cd ~/.local/share/chezmoi && brew bundle dump --file dot_Brewfile --force && git diff dot_Brewfile'"
 			bi:  "brew install"
 			bic: "brew install --cask"
 			bif: "brew info"
