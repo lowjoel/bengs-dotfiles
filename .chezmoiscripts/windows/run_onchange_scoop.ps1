@@ -28,7 +28,6 @@ $scoopPackages = @(
   'shfmt'
   'tealdeer'
   'tere'
-  'topgrade'
   'unar'
   'usql'
   'walk'

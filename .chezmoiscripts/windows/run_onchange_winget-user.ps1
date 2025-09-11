@@ -48,6 +48,7 @@ $wingetPackageIds = @(
   'commercialhaskell.stack'
   'Valve.Steam'
   'XAMPPRocky.Tokei'
+  'topgrade-rs.topgrade'
   'Microsoft.VisualStudioCode'
   'JernejSimoncic.Wget'
   'Microsoft.WingetCreate'
