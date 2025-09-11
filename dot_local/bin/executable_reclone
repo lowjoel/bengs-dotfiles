@@ -1,4 +1,5 @@
 #!/usr/bin/env sh
 mv ~/supabase/*.worktrees /tmp
-ghorg reclone
+ghorg clone --no-clean --prune --skip-archived supabase
 mv /tmp/*.worktrees ~/supabase
+ghorg clone --clone-type user --no-clean --prune --skip-archived thebengeu
