@@ -3,19 +3,19 @@ import { graphql } from '@octokit/graphql'
 import { formatDistanceToNow } from 'date-fns'
 import dotenv from 'dotenv'
 import _ from 'lodash'
-import xbar, { Options, separator } from 'xbar'
+import xbar, { type Options, separator } from 'xbar'
 
 dotenv.config({ path: __dirname + '/.env' })
 
-const main = async () => {
+const searchPullRequests = async (reviewRequestedFilter: string) => {
   const {
-    search: { edges: pullRequests },
+    search: { edges },
   } = (await graphql(
     `
       {
         search(
           first: 100
-          query: "-author:@me -author:app/dependabot -author:app/renovate is:open team-review-requested:supabase/infra-v3 type:pr"
+          query: "-author:@me -author:app/dependabot -author:app/renovate is:open ${reviewRequestedFilter} type:pr"
           type: ISSUE
         ) {
           edges {
@@ -68,7 +68,13 @@ const main = async () => {
             edges: {
               node: {
                 additions: number
-                changeType: 'ADDED' | 'CHANGED' | 'COPIED' | 'DELETED' | 'MODIFIED' | 'RENAMED'
+                changeType:
+                  | 'ADDED'
+                  | 'CHANGED'
+                  | 'COPIED'
+                  | 'DELETED'
+                  | 'MODIFIED'
+                  | 'RENAMED'
                 deletions: number
                 path: string
               }
@@ -86,11 +92,23 @@ const main = async () => {
     }
   }
 
+  return edges
+}
+
+const main = async () => {
+  const [backendPRs, v3PRs, userPRs] = await Promise.all(
+    [
+      'team-review-requested:supabase/backend',
+      'team-review-requested:supabase/infra-v3',
+      'user-review-requested:@me',
+    ].map(searchPullRequests)
+  )
+
   const oneWeekAgo = new Date()
   oneWeekAgo.setDate(oneWeekAgo.getDate() - 7)
 
-  const relevantPRs = _.orderBy(
-    pullRequests.filter(
+  const relevantPRs = _([
+    backendPRs.filter(
       ({
         node: {
           files: { edges: fileEdges },
@@ -99,13 +117,15 @@ const main = async () => {
         },
       }) =>
         new Date(updatedAt) > oneWeekAgo &&
-        (title.includes('hotfix') ||
-          _.sumBy(fileEdges, 'node.additions') < 10 ||
-          !fileEdges.every(({ node: { path } }) => path.startsWith('api/')))
+        (title.includes('hotfix') || _.sumBy(fileEdges, 'node.additions') <= 2)
     ),
-    'node.updatedAt',
-    'desc'
-  )
+    v3PRs,
+    userPRs,
+  ])
+    .flatten()
+    .uniqBy('node.number')
+    .orderBy('node.updatedAt', 'desc')
+    .value()
 
   if (!process.env.SWIFTBAR) {
     console.log(JSON.stringify(relevantPRs, null, 2))
@@ -143,12 +163,16 @@ const main = async () => {
       md: true,
       submenu: files.map(({ additions, changeType, deletions, path }) => ({
         href: `${url}/files`,
-        text: `${changeType === 'CHANGED' ? 'T' : changeType[0]
-          } ${path} (+${additions} -${deletions})`,
+        text: `${
+          changeType === 'CHANGED' ? 'T' : changeType[0]
+        } ${path} (+${additions} -${deletions})`,
       })),
-      text: `*${nameWithOwner}#${number} opened ${formatDistanceToNow(createdAt, {
-        addSuffix: true,
-      })} by ${login} • updated ${formatDistanceToNow(updatedAt, {
+      text: `*${nameWithOwner}#${number} opened ${formatDistanceToNow(
+        createdAt,
+        {
+          addSuffix: true,
+        }
+      )} by ${login} • updated ${formatDistanceToNow(updatedAt, {
         addSuffix: true,
       })} • ${files.length} file${files.length > 1 ? 's' : ''} changed (+${+_.sumBy(
         files,
