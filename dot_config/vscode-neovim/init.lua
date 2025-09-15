@@ -2,6 +2,7 @@ vim.g.loaded_node_provider = 0
 vim.g.loaded_perl_provider = 0
 vim.g.loaded_python3_provider = 0
 vim.g.loaded_ruby_provider = 0
+vim.g.mapleader = " "
 
 vim.opt.clipboard = "unnamedplus"
 vim.opt.gdefault = true
@@ -463,23 +464,11 @@ vim.api.nvim_create_user_command("LazyPlugins", function()
   print(table.concat(plugins, "\n"))
 end, {})
 
-vim.keymap.set("n", "<C-r>", function()
-  require("vscode").action("redo")
-end)
-
-vim.keymap.set("n", "<S-h>", function()
-  require("vscode").action("workbench.action.previousEditor")
-end)
-
-vim.keymap.set("n", "<S-l>", function()
-  require("vscode").action("workbench.action.nextEditor")
-end)
-
-vim.keymap.set("n", "[<Space>", function()
+vim.keymap.set("n", "[<space>", function()
   vim.fn.append(vim.fn.line(".") - 1, "")
 end)
 
-vim.keymap.set("n", "]<Space>", function()
+vim.keymap.set("n", "]<space>", function()
   ---@diagnostic disable-next-line: param-type-mismatch
   vim.fn.append(vim.fn.line("."), "")
 end)
@@ -489,21 +478,24 @@ vim.keymap.set("n", "dd", function()
   return vim.fn.getline(".") == "" and '"_dd' or "dd"
 end, { expr = true })
 
-vim.keymap.set("n", "u", function()
-  require("vscode").action("undo")
-end)
-
 -- https://nanotipsforvim.prose.sh/repeated-v-in-visual-line-mode
 vim.keymap.set("x", "V", "j")
 
-vim.keymap.set({ "n", "x" }, "<leader>", function()
-  require("vscode").action("vspacecode.space")
-end)
-
-vim.keymap.set("n", "<C-/>", function()
-  require("vscode").action("workbench.action.terminal.toggleTerminal")
-end)
-
-vim.keymap.set("n", "gr", function()
-  require("vscode").action("editor.action.goToReferences")
-end)
+for key, action in pairs({
+  ["<C-/>"] = "workbench.action.terminal.toggleTerminal",
+  ["<C-r>"] = "redo",
+  ["<leader>-"] = "workbench.action.splitEditorDown",
+  ["<leader><space>"] = "television.ToggleFileFinder",
+  ["<leader>gg"] = "lazygit-vscode.toggle",
+  ["<leader>gw"] = "gitlens.gitCommands.switch",
+  ["<leader>wd"] = "workbench.action.closeEditorsInGroup",
+  ["<leader>|"] = "workbench.action.splitEditor",
+  ["<S-h>"] = "workbench.action.previousEditor",
+  ["<S-l>"] = "workbench.action.nextEditor",
+  gr = "editor.action.goToReferences",
+  u = "undo",
+}) do
+  vim.keymap.set("n", key, function()
+    require("vscode").action(action)
+  end)
+end
