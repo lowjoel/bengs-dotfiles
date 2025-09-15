@@ -112,7 +112,7 @@ local specs = {
     supports_light_background = true,
   },
   {
-    "comfysage/evergarden",
+    "everviolet/nvim",
     colorscheme_style_key = "variant",
     colorscheme_styles = {
       "fall",
@@ -120,6 +120,7 @@ local specs = {
       "summer",
       "winter",
     },
+    name = "evergarden",
   },
   {
     "0xstepit/flow.nvim",
