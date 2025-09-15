@@ -1,10 +1,5 @@
 [
   {
-    "key": "space",
-    "command": "vspacecode.space",
-    "when": "editorTextFocus && neovim.mode == normal"
-  },
-  {
     "key": "ctrl+h",
     "command": "workbench.action.navigateLeft",
     "when": "!inQuickOpen && !suggestWidgetVisible && !parameterHintsVisible && !isInDiffEditor"

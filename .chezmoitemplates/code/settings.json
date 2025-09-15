@@ -65,9 +65,7 @@
   "git.autofetch": true,
   "git.enableSmartCommit": true,
   "gitlens.ai.model": "vscode",
-  "gitlens.gitCommands.skipConfirmations": [
-    "switch:command"
-  ],
+  "gitlens.gitCommands.skipConfirmations": ["switch:command"],
   "gitlens.views.scm.grouped.views": {
     "branches": true,
     "commits": true,
@@ -93,51 +91,9 @@
   "terminal.integrated.fontSize": 14,
   "terminal.integrated.mouseWheelZoom": true,
   "typescript.updateImportsOnFileMove.enabled": "always",
-  "vscode-neovim.editorLangIdExclusions": [
-    "magit"
-  ],
+  "vscode-neovim.editorLangIdExclusions": ["magit"],
   "vscode-neovim.NVIM_APPNAME": "vscode-neovim",
   "vscode-neovim.useWSL": true,
-  "vspacecode.bindingOverrides": [
-    {
-      "command": "lazygit-vscode.toggle",
-      "icon": "git-branch",
-      "keys": "g.g",
-      "name": "Lazygit",
-      "type": "command"
-    },
-    {
-      "command": "gitlens.gitCommands.switch",
-      "icon": "git-branch",
-      "keys": "g.w",
-      "name": "Switch",
-      "type": "command"
-    },
-    {
-      "command": "television.ToggleFileFinder",
-      "icon": "file",
-      "keys": " ",
-      "name": "Go to File...",
-      "type": "command"
-    },
-    {
-      "command": "workbench.action.splitEditorDown",
-      "icon": "split-vertical",
-      "keys": "-",
-      "name": "Split window below",
-      "position": 20,
-      "type": "command"
-    },
-    {
-      "command": "workbench.action.splitEditor",
-      "icon": "split-horizontal",
-      "keys": "|",
-      "name": "Split window right",
-      "position": 21,
-      "type": "command"
-    }
-  ],
-  "whichkey.delay": 300,
   "window.zoomLevel": 1.1,
   "windsurf.marketplaceExtensionGalleryServiceURL": "https://marketplace.visualstudio.com/_apis/public/gallery",
   "windsurf.marketplaceGalleryItemURL": "https://marketplace.visualstudio.com/items",
