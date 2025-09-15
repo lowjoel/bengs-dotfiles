@@ -61,18 +61,3 @@ if vim.g.neovide then
   vim.g.neovide_opacity = 0.95
   vim.g.neovide_underline_stroke_scale = 2.5
 end
-
-if vim.g.vscode then
-  vim.api.nvim_create_user_command("LazyPlugins", function()
-    local plugins = vim
-      .iter(require("lazy").plugins())
-      :map(function(plugin)
-        return plugin.name
-      end)
-      :totable()
-
-    table.sort(plugins)
-
-    print(table.concat(plugins, "\n"))
-  end, {})
-end

@@ -1,4 +1,4 @@
-local specs = {
+return {
   {
     "jinh0/eyeliner.nvim",
     init = function()
@@ -365,11 +365,6 @@ local specs = {
     },
   },
   {
-    "vscode-neovim/vscode-multi-cursor.nvim",
-    cond = not not vim.g.vscode,
-    event = "LazyFile",
-  },
-  {
     "svban/YankAssassin.vim",
     event = "LazyFile",
   },
@@ -377,7 +372,6 @@ local specs = {
     "gbprod/yanky.nvim",
     keys = {
       { "y", false, mode = { "n", "x" } },
-      unpack(vim.g.vscode and { { "<leader>p", false } } or {}),
     },
     opts = {
       system_clipboard = {
@@ -386,11 +380,3 @@ local specs = {
     },
   },
 }
-
-return vim
-  .iter(specs)
-  :map(function(spec)
-    spec.vscode = true
-    return spec
-  end)
-  :totable()

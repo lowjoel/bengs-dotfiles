@@ -18,34 +18,6 @@ end, { desc = "Line", expr = true })
 -- https://nanotipsforvim.prose.sh/repeated-v-in-visual-line-mode
 vim.keymap.set("x", "V", "j")
 
-if vim.g.vscode then
-  vim.keymap.set({ "n", "x" }, "<leader>", function()
-    require("vscode").action("vspacecode.space")
-  end)
-
-  vim.keymap.set("n", "<C-/>", function()
-    require("vscode").action("workbench.action.terminal.toggleTerminal")
-  end)
-
-  vim.keymap.set("n", "gr", function()
-    require("vscode").action("editor.action.goToReferences")
-  end)
-
-  vim.schedule(function()
-    for _, mode in ipairs({ "n", "x" }) do
-      for _, keymap in ipairs(vim.api.nvim_get_keymap(mode)) do
-        local lhs = keymap.lhs
-
-        if lhs and lhs:match("^ .+") then
-          vim.keymap.del(mode, lhs)
-        end
-      end
-    end
-  end)
-
-  return
-end
-
 vim.keymap.set("n", "<leader>fC", function()
   vim.cmd.edit("~/thebengeu/cheatsheet/README.md")
 end, { desc = "Cheatsheet" })
