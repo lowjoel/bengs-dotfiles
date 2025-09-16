@@ -6,14 +6,10 @@
       "ctrl-k": "workspace::ActivatePaneUp",
       "ctrl-l": "workspace::ActivatePaneRight"
     },
-    "context": "Dock"
+    "context": "Dock || Editor"
   },
   {
     "bindings": {
-      "ctrl-h": "workspace::ActivatePaneLeft",
-      "ctrl-j": "workspace::ActivatePaneDown",
-      "ctrl-k": "workspace::ActivatePaneUp",
-      "ctrl-l": "workspace::ActivatePaneRight",
       "ctrl-s": "workspace::Save",
       "super-[": "pane::GoBack",
       "super-]": "pane::GoForward"
@@ -33,12 +29,14 @@
     "bindings": {
       "shift-h": "pane::ActivatePreviousItem",
       "shift-l": "pane::ActivateNextItem",
+      "space -": "pane::SplitDown",
       "space /": [
         "task::Spawn",
         {
           "task_name": "tv text"
         }
       ],
+      "space |": "pane::SplitRight",
       "space b d": "pane::CloseActiveItem",
       "space g f": [
         "task::Spawn",
@@ -57,7 +55,8 @@
         {
           "task_name": "tv files"
         }
-      ]
+      ],
+      "space w d": "pane::CloseAllItems"
     },
     "context": "vim_mode == normal && !menu"
   },
@@ -74,5 +73,11 @@
       "q": "vim::MiniQuotes"
     },
     "context": "vim_operator == a || vim_operator == i || vim_operator == cs"
+  },
+  {
+    "bindings": {
+      "ctrl-/": "workspace::ToggleBottomDock"
+    },
+    "context": "Workspace"
   }
 ]
