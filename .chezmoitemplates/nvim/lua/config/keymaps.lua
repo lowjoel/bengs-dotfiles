@@ -15,9 +15,6 @@ vim.keymap.set("n", "dd", function()
   return vim.fn.getline(".") == "" and '"_dd' or "dd"
 end, { desc = "Line", expr = true })
 
--- https://nanotipsforvim.prose.sh/repeated-v-in-visual-line-mode
-vim.keymap.set("x", "V", "j")
-
 vim.keymap.set("n", "<leader>fC", function()
   vim.cmd.edit("~/thebengeu/cheatsheet/README.md")
 end, { desc = "Cheatsheet" })

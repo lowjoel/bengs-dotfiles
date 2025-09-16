@@ -289,6 +289,13 @@ require("lazy").setup({
       highlight = {
         enable = false,
       },
+      incremental_selection = {
+        enable = true,
+        keymaps = {
+          node_decremental = "V",
+          node_incremental = "v",
+        },
+      },
       indent = {
         enable = true,
       },
@@ -478,16 +485,16 @@ vim.keymap.set("n", "dd", function()
   return vim.fn.getline(".") == "" and '"_dd' or "dd"
 end, { expr = true })
 
--- https://nanotipsforvim.prose.sh/repeated-v-in-visual-line-mode
-vim.keymap.set("x", "V", "j")
-
 for key, action in pairs({
   ["<C-/>"] = "workbench.action.terminal.toggleTerminal",
   ["<C-r>"] = "redo",
   ["<leader>-"] = "workbench.action.splitEditorDown",
   ["<leader><space>"] = "television.ToggleFileFinder",
+  ["<leader>ca"] = "editor.action.codeAction",
+  ["<leader>cr"] = "editor.action.rename",
   ["<leader>gg"] = "lazygit-vscode.toggle",
   ["<leader>gw"] = "gitlens.gitCommands.switch",
+  ["<leader>qq"] = "workbench.action.quit",
   ["<leader>wd"] = "workbench.action.closeEditorsInGroup",
   ["<leader>|"] = "workbench.action.splitEditor",
   ["<S-h>"] = "workbench.action.previousEditor",

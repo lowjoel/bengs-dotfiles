@@ -212,6 +212,12 @@ return {
         "sql",
         "toml",
       },
+      incremental_selection = {
+        keymaps = {
+          node_decremental = "V",
+          node_incremental = "v",
+        },
+      },
       indent = {
         disable = { "yaml" },
       },

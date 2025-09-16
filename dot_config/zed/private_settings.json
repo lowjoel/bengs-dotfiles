@@ -5,6 +5,7 @@
       "model": "claude-sonnet-4-thinking"
     }
   },
+  "base_keymap": "Cursor",
   "buffer_font_fallbacks": ["Symbols Nerd Font"],
   "buffer_font_family": "Berkeley Mono",
   "buffer_font_features": {
