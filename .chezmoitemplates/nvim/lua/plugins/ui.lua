@@ -142,6 +142,7 @@ return {
   },
   {
     "lewis6991/satellite.nvim",
+    commit = "1febb774fed40f923a9955e0d029601bd4cabc42",
     event = "LazyFile",
     init = function()
       require("lazyvim.util").on_load("which-key.nvim", function()
