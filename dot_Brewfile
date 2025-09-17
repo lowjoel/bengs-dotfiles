@@ -141,6 +141,7 @@ brew "miniserve"
 brew "mintoolkit"
 brew "moreutils"
 brew "navi"
+brew "neovim", args: ["HEAD"]
 brew "ninja"
 brew "nmap"
 brew "nnn"
