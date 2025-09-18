@@ -49,7 +49,7 @@ end
 return {
   {
     "otavioschwanck/arrow.nvim",
-    dependencies = "echasnovski/mini.icons",
+    dependencies = "nvim-mini/mini.icons",
     keys = { "," },
     opts = {
       index_keys = "asdfjkl'",
@@ -157,7 +157,7 @@ return {
     },
   },
   {
-    "echasnovski/mini.bracketed",
+    "nvim-mini/mini.bracketed",
     event = "LazyFile",
     keys = {
       { "[d" },
@@ -173,7 +173,7 @@ return {
     },
   },
   {
-    "echasnovski/mini.pairs",
+    "nvim-mini/mini.pairs",
     enabled = false,
   },
   {

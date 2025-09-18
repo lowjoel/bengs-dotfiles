@@ -130,11 +130,11 @@ require("lazy").setup({
     opts = {},
   },
   {
-    "echasnovski/mini.ai",
+    "nvim-mini/mini.ai",
     event = "VeryLazy",
   },
   {
-    "echasnovski/mini.move",
+    "nvim-mini/mini.move",
     keys = function()
       local keys = {}
 
@@ -170,7 +170,7 @@ require("lazy").setup({
     },
   },
   {
-    "echasnovski/mini.operators",
+    "nvim-mini/mini.operators",
     keys = {
       { "gR", desc = "Replace operator" },
       { "gR", desc = "Replace selection", mode = "x" },
@@ -202,7 +202,7 @@ require("lazy").setup({
     },
   },
   {
-    "echasnovski/mini.surround",
+    "nvim-mini/mini.surround",
     keys = {
       { "gsa", mode = { "n", "x" } },
       "gsd",

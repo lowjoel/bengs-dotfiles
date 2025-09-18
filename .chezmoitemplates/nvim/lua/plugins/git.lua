@@ -245,7 +245,7 @@ return {
     },
   },
   {
-    "echasnovski/mini-git",
+    "nvim-mini/mini-git",
     event = "LazyFile",
     keys = {
       {

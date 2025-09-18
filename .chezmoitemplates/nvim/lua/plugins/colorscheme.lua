@@ -325,7 +325,7 @@ local specs = {
     end,
   },
   {
-    "echasnovski/mini.base16",
+    "nvim-mini/mini.base16",
     colors_names = {
       "minicyan",
       "minischeme",

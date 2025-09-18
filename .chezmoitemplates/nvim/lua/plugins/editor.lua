@@ -85,7 +85,7 @@ return {
     opts = {},
   },
   {
-    "echasnovski/mini.move",
+    "nvim-mini/mini.move",
     keys = function()
       local keys = {}
 
@@ -122,7 +122,7 @@ return {
     },
   },
   {
-    "echasnovski/mini.operators",
+    "nvim-mini/mini.operators",
     keys = {
       { "gR", desc = "Replace operator" },
       { "gR", desc = "Replace selection", mode = "x" },
