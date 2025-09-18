@@ -34,7 +34,7 @@ scoop/
 .config/fish/completions/nix.fish
 .config/fish/conf.d/nix-daemon.fish
 .config/karabiner.edn
-.config/{borders,kitty}/
+.config/kitty/
 .hammerspoon/
 .homebrew/
 .local/bin/format-clipboard
