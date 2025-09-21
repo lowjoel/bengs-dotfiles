@@ -65,35 +65,6 @@ return {
     },
   },
   {
-    "SuperBo/fugit2.nvim",
-    dependencies = {
-      "MunifTanjim/nui.nvim",
-      "chrisgrieser/nvim-tinygit",
-      "nvim-lua/plenary.nvim",
-    },
-    enabled = jit.os ~= "Windows",
-    keys = {
-      { "<leader>gF", "<cmd>Fugit2<cr>", desc = "Fugit2" },
-    },
-    opts = {
-      libgit2_path = jit.os == "OSX" and "/opt/homebrew/lib/libgit2.dylib"
-        or nil,
-    },
-  },
-  {
-    "ldelossa/gh.nvim",
-    cmd = "GHOpenPR",
-    dependencies = {
-      {
-        "ldelossa/litee.nvim",
-        main = "litee.lib",
-        opts = {},
-      },
-    },
-    main = "litee.gh",
-    opts = {},
-  },
-  {
     "linrongbin16/gitlinker.nvim",
     opts = {
       router = {
@@ -162,25 +133,6 @@ return {
     opts = {},
   },
   {
-    "moyiz/git-dev.nvim",
-    cmd = {
-      "GitDevCleanAll",
-      "GitDevOpen",
-      "GitDevRecents",
-      "GitDevToggleUI",
-    },
-    opts = {
-      cd_type = "tab",
-      opener = function(dir, _, selected_path)
-        vim.cmd("tabnew")
-        vim.cmd("Neotree " .. dir)
-        if selected_path then
-          vim.cmd("edit " .. selected_path)
-        end
-      end,
-    },
-  },
-  {
     "lewis6991/gitsigns.nvim",
     opts = {
       on_attach = function(bufnr)
@@ -243,68 +195,5 @@ return {
         map("x", "<leader>hu", gs_visual("undo_stage_hunk"), "Undo Stage Hunk")
       end,
     },
-  },
-  {
-    "nvim-mini/mini-git",
-    event = "LazyFile",
-    keys = {
-      {
-        "<leader>go",
-        "<cmd>lua MiniGit.show_at_cursor()<cr>",
-        desc = "Show at cursor",
-        mode = { "n", "x" },
-      },
-    },
-    main = "mini.git",
-    opts = {},
-  },
-  {
-    "NeogitOrg/neogit",
-    dependencies = "nvim-lua/plenary.nvim",
-    keys = {
-      { "<leader>gn", "<cmd>Neogit cwd=%:p:h<cr>", desc = "Neogit" },
-    },
-    opts = {},
-  },
-  {
-    "chrisgrieser/nvim-tinygit",
-    cmd = "Tinygit",
-    dependencies = "stevearc/dressing.nvim",
-  },
-  {
-    "pwntester/octo.nvim",
-    keys = {
-      { "<leader>gi", false },
-      { "<leader>gI", false },
-      { "<leader>gp", false },
-      { "<leader>gP", false },
-      { "<leader>gr", false },
-      { "<leader>gS", false },
-    },
-    opts = {
-      picker = "snacks",
-    },
-  },
-  {
-    "tanvirtin/vgit.nvim",
-    cmd = "VGit",
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-      "nvim-tree/nvim-web-devicons",
-    },
-    opts = {
-      settings = {
-        live_blame = {
-          enabled = false,
-        },
-        live_gutter = {
-          enabled = false,
-        },
-      },
-    },
-  },
-  {
-    "tpope/vim-fugitive",
-    cmd = { "G", "Gclog" },
   },
 }
