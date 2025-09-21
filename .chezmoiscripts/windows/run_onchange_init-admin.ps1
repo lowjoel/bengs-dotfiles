@@ -161,10 +161,8 @@ $Env:PATH = $paths -join [IO.Path]::PathSeparator
 
 $pacmanPackages = @(
   'fish'
-  'nnn'
   'parallel'
   'unzip'
-  'vifm'
   'zsh'
 )
 

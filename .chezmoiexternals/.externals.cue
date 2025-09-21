@@ -28,17 +28,8 @@ for gitRepo in _zshGitRepos {
 ".config/fish/completions/nvr.fish": #File & {
 	url: "https://raw.githubusercontent.com/mhinz/neovim-remote/master/contrib/completion.fish"
 }
-".config/gitui/theme.ron": #File & {
-	url: "https://raw.githubusercontent.com/catppuccin/gitui/main/themes/catppuccin-mocha.ron"
-}
-".config/micro/colorschemes/catppuccin-mocha.micro": #File & {
-	url: "https://raw.githubusercontent.com/catppuccin/micro/main/src/catppuccin-mocha.micro"
-}
 ".local/bin/cht": #ExecutableFile & {
 	url: "https://cht.sh/:cht.sh"
-}
-".local/bin/k8s-cilium-exec.sh": #ExecutableFile & {
-	url: "https://raw.githubusercontent.com/cilium/cilium/main/contrib/k8s/k8s-cilium-exec.sh"
 }
 "repos/git-fuzzy": #GitRepo & {
 	_gitRepo: "bigH/git-fuzzy"
@@ -98,12 +89,12 @@ if _os != "darwin" {
 	".local/bin/batman": #ArchiveFile & {
 		executable: true
 		path:       "bin/batman"
-		url:        "https://github.com/eth-p/bat-extras/releases/download/v2023.09.19/bat-extras-202309.19.zip"
+		url:        "https://github.com/eth-p/bat-extras/releases/download/v2024.08.24/bat-extras-2024.08.24.zip"
 	}
 	".local/bin/batgrep": #ArchiveFile & {
 		executable: true
 		path:       "bin/batgrep"
-		url:        "https://github.com/eth-p/bat-extras/releases/download/v2023.09.19/bat-extras-202309.19.zip"
+		url:        "https://github.com/eth-p/bat-extras/releases/download/v2024.08.24/bat-extras-2024.08.24.zip"
 	}
 
 }

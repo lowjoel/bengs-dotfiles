@@ -46,12 +46,6 @@
     filename: google-cloud-sdk
     repo: deb [signed-by=/usr/share/keyrings/cloud.google.gpg] https://packages.cloud.google.com/apt cloud-sdk main
 - ansible.builtin.apt_key:
-    keyring: /etc/apt/trusted.gpg.d/maveonair-ubuntu-helix-editor.gpg
-    url: https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x27642b9fd7f1a161fc2524e3355a4fa515d7c855
-- ansible.builtin.apt_repository:
-    filename: maveonair-ubuntu-helix-editor-{{ ansible_distribution_release }}
-    repo: ppa:maveonair/helix-editor
-- ansible.builtin.apt_key:
     keyring: /usr/share/keyrings/nodesource.gpg
     url: https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key
 - ansible.builtin.apt_key:

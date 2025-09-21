@@ -1,9 +1,0 @@
-{
-    "autosu": true,
-    "colorscheme": "catppuccin-mocha",
-    "mkparents": true,
-    "savecursor": true,
-    "saveundo": true,
-    "scrollbar": true,
-    "softwrap": true
-}

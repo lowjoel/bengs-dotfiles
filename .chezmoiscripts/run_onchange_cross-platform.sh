@@ -14,26 +14,14 @@ gup import
 PIP_REQUIRE_VIRTUALENV=false pip3 install --break-system-packages --upgrade --user \
   pynvim
 
-uv tool install --python python3.12 aider-chat
-uv tool install beancount
 uv tool install csv2md
-uv tool install fava
 uv tool install git-revise
 uv tool install gitlint-core
-uv tool install http-prompt
-uv tool install httpie
-uv tool install --with rich ipython
 uv tool install keymap-drawer
-uv tool install khal
-uv tool install kube-shell
 uv tool install neovim-remote
-uv tool install pip-upgrader
-uv tool install shell-gpt
 uv tool install sqlfluff
-uv tool install thefuck
 uv tool install tox
 uv tool install virtualenv
-uv tool install visidata
 
 pnpm add --global \
   @anthropic-ai/claude-code \

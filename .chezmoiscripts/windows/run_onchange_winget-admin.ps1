@@ -14,19 +14,13 @@ if (-Not ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdent
 $isMobile = (Get-CimInstance -Class Win32_ComputerSystem -Property PCSystemType).PCSystemType -eq 2
 
 $wingetPackageIds = @(
-  'Clement.bottom'
   'Google.Chrome'
-  'Microsoft.Edge.Beta'
-  'Microsoft.Edge.Dev'
   'EpicGames.EpicGamesLauncher'
   'ExpressVPN.ExpressVPN'
   'Mozilla.Firefox'
-  'k6.k6'
   'LLVM.LLVM'
   'ManicTime.ManicTime'
   'Microsoft.Office'
-  'o2sh.onefetch'
-  'QMK.QMKToolbox'
   'Amazon.SessionManagerPlugin'
   'Transmission.Transmission'
   'VideoLAN.VLC'
@@ -48,19 +42,6 @@ if (!$isMobile)
 }
 
 winget install --exact --no-upgrade --silent $wingetPackageIds
-
-$idProxyServerArgument = '--proxy-server=id.he.sg:8888'
-$inProxyServerArgument = '--proxy-server=in.he.sg:8888'
-
-$startMenuProgramsPath = "$Env:ProgramData\Microsoft\Windows\Start Menu\Programs"
-$pinnedShortcutsPath = "$Env:APPDATA\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar"
-
-$shortcutArguments = @{
-  "$startMenuProgramsPath\Microsoft Edge Beta.lnk" = $inProxyServerArgument
-  "$pinnedShortcutsPath\Microsoft Edge Beta.lnk" = $inProxyServerArgument
-  "$startMenuProgramsPath\Microsoft Edge Dev.lnk" = $idProxyServerArgument
-  "$pinnedShortcutsPath\Microsoft Edge Dev.lnk" = $idProxyServerArgument
-}
 
 foreach ($shortcutPath in $shortcutArguments.Keys)
 {

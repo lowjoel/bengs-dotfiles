@@ -4,7 +4,6 @@ sudo apt --assume-yes install \
   dos2unix \
   ffmpegthumbnailer \
   google-cloud-cli \
-  helix \
   libcurl4-openssl-dev \
   libluajit-5.1-dev \
   libpq-dev \

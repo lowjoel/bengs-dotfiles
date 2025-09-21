@@ -13,9 +13,7 @@ if (-Not ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdent
 
 $chocoPackages = @(
   'geekbench'
-  'hledger'
   'Kindle'
-  'ledger'
   'ledger-live'
   'nirlauncher'
   'SQLite'
