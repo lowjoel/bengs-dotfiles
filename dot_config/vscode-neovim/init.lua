@@ -492,7 +492,6 @@ for key, action in pairs({
   ["<leader><space>"] = "television.ToggleFileFinder",
   ["<leader>ca"] = "editor.action.codeAction",
   ["<leader>cr"] = "editor.action.rename",
-  ["<leader>gg"] = "lazygit-vscode.toggle",
   ["<leader>gw"] = "gitlens.gitCommands.switch",
   ["<leader>qq"] = "workbench.action.quit",
   ["<leader>wd"] = "workbench.action.closeEditorsInGroup",
@@ -504,5 +503,17 @@ for key, action in pairs({
 }) do
   vim.keymap.set("n", key, function()
     require("vscode").action(action)
+  end)
+end
+
+for key, task in pairs({
+  ["<leader>gf"] = "Lazygit file",
+  ["<leader>gg"] = "Lazygit",
+}) do
+  vim.keymap.set("n", key, function()
+    require("vscode").action(
+      "workbench.action.tasks.runTask",
+      { args = { task } }
+    )
   end)
 end
