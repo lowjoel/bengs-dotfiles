@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+cp "${1}/User/keybindings.json" ~/.local/share/chezmoi/.chezmoitemplates/code
+sed -E 's/(Theme.+").*(",)/\1\2/g' "${1}/User/settings.json" >~/.local/share/chezmoi/.chezmoitemplates/code/settings.json
+cp "${1}/User/tasks.json" ~/.local/share/chezmoi/.chezmoitemplates/code

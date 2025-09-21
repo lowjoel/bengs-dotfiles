@@ -138,8 +138,8 @@ aliases: {
 			bl:  "brew list"
 			bs:  "brew search"
 			bu:  "brew uninstall --zap"
-			crv: #"cp ~/Library/Application\ Support/Code/User/keybindings.json ~/.local/share/chezmoi/.chezmoitemplates/code; sed -E 's/(Theme.*").+(",)/\1\2/g' ~/Library/Application\ Support/Code/User/settings.json > ~/.local/share/chezmoi/.chezmoitemplates/code/settings.json"#
-			cru: #"cp ~/Library/Application\ Support/Cursor/User/keybindings.json ~/.local/share/chezmoi/.chezmoitemplates/code; sed -E 's/(Theme.*").+(",)/\1\2/g' ~/Library/Application\ Support/Cursor/User/settings.json > ~/.local/share/chezmoi/.chezmoitemplates/code/settings.json"#
+			crv: "re-add ~/Library/Application\\ Support/Code"
+			cru: "re-add ~/Library/Application\\ Support/Cursor"
 			tg:  "brew update && brew unlink moreutils parallel && brew upgrade moreutils parallel && brew link moreutils && brew link --overwrite parallel && genv --chdir ~ PIP_REQUIRE_VIRTUALENV=false topgrade"
 			te:  "fd . ~/.Trash --max-depth 1 --exec rm -rf"
 			wsk: "wezterm show-keys --lua"
@@ -156,7 +156,7 @@ aliases: {
 		windows: _non_darwin & {
 			chi: "sudo choco install"
 			chu: "sudo choco uninstall"
-			crv: #"cp ~/AppData/Roaming/Code/User/keybindings.json ~/.local/share/chezmoi/.chezmoitemplates/code; sed -E 's/(Theme.*").+(",)/\1\2/g' ~/AppData/Roaming/Code/User/settings.json > ~/.local/share/chezmoi/.chezmoitemplates/code/settings.json"#
+			crv: "re-add ~/AppData/Roaming/Code"
 			dpw: #"powershell -c "Invoke-Expression (\"pwsh \" + (New-Object -ComObject WScript.Shell).CreateShortcut(\"\$Env:ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2022\Visual Studio Tools\Developer PowerShell for VS 2022.lnk\").Arguments.Replace('\"\"\"', \"'\"))""#
 			fd:  "\(_non_windows.fd) --path-separator '//'"
 			rns: #"rm -r "$(nvim-stdpath data)\sessions""#
