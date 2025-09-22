@@ -150,21 +150,6 @@ local refresh_colorscheme = function(index)
 
   util.set_highlights()
 
-  local rainbow_hl = rainbow_hl_if_exists(util.rainbow_delimiters_hl)
-    or rainbow_hl_if_exists(ts_rainbow_2_hl)
-    or rainbow_hl_if_exists(ts_rainbow_hl)
-    or rainbow_hl_if_exists(mini_icons_hl)
-
-  if not rainbow_hl then
-    error("No rainbow highlight groups found for " .. get_colorscheme_name())
-  end
-
-  for i, hl_name in ipairs(rainbow_hl) do
-    vim.api.nvim_set_hl(0, util.rainbow_delimiters_hl[i], {
-      fg = vim.api.nvim_get_hl(0, { link = false, name = hl_name }).fg,
-    })
-  end
-
   for _, hl_suffix in ipairs({ "Dir", "PathHidden", "PathIgnored" }) do
     local hl_name = "SnacksPicker" .. hl_suffix
     if hl_not_exists(hl_name) then
@@ -176,6 +161,21 @@ local refresh_colorscheme = function(index)
   end
 
   vim.schedule(function()
+    local rainbow_hl = rainbow_hl_if_exists(util.rainbow_delimiters_hl)
+      or rainbow_hl_if_exists(ts_rainbow_2_hl)
+      or rainbow_hl_if_exists(ts_rainbow_hl)
+      or rainbow_hl_if_exists(mini_icons_hl)
+
+    if not rainbow_hl then
+      error("No rainbow highlight groups found for " .. get_colorscheme_name())
+    end
+
+    for i, hl_name in ipairs(rainbow_hl) do
+      vim.api.nvim_set_hl(0, util.rainbow_delimiters_hl[i], {
+        fg = vim.api.nvim_get_hl(0, { link = false, name = hl_name }).fg,
+      })
+    end
+
     require("lualine").refresh()
   end)
 end
