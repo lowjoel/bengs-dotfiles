@@ -63,14 +63,14 @@ for gitRepo in _zshGitRepos {
 		".config/fish/completions/bat.fish": #ArchiveFile & {
 			path:            "autocomplete/bat.fish"
 			stripComponents: 1
-			url:             "https://github.com/sharkdp/bat/releases/download/v0.24.0/bat-v0.24.0-x86_64-unknown-linux-musl.tar.gz"
+			url:             "https://github.com/sharkdp/bat/releases/download/v0.25.0/bat-v0.25.0-x86_64-unknown-linux-musl.tar.gz"
 		}
 		".local": #Archive & {
 			include: ["bin/protoc.exe", "include/**"]
-			url: "https://github.com/protocolbuffers/protobuf/releases/download/v28.1/protoc-28.1-win64.zip"
+			url: "https://github.com/protocolbuffers/protobuf/releases/download/v32.1/protoc-32.1-win64.zip"
 		}
 		".local/bin/switcher.exe": #File & {
-			url: "https://github.com/danielfoehrKn/kubeswitch/releases/download/0.9.2/switcher_windows_amd64.exe"
+			url: "https://github.com/danielfoehrKn/kubeswitch/releases/download/0.9.3/switcher_windows_amd64.exe"
 		}
 		".local/bin/lmn.exe": #ArchiveFile & {
 			path: "lemonade.exe"
