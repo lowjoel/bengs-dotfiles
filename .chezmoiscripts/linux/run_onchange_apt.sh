@@ -13,7 +13,6 @@ sudo apt --assume-yes install \
   libxcb-xfixes0-dev \
   liblua5.1-0-dev \
   make \
-  moreutils \
   mosh \
   mosquitto-clients \
   msmtp-mta \

@@ -53,9 +53,6 @@ if [ ! "${CHEZMOI}" = 1 ]; then
   fi
 
   HOMEBREW_GITHUB_API_TOKEN="$(ejson decrypt ~/.local/share/chezmoi/.secrets.ejson | jq -r .github_token_repo)" brew bundle install --file ~/.local/share/chezmoi/dot_Brewfile --no-lock
-  brew link --overwrite moreutils
-  brew unlink parallel
-  brew link --overwrite parallel
 
   echo "$(whoami) ALL=(root) NOPASSWD: sha256:$(shasum -a 256 "$(command -v kanata)" | cut -d " " -f 1) $(command -v kanata)" | sudo tee /private/etc/sudoers.d/kanata
 

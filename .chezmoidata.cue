@@ -138,7 +138,7 @@ aliases: {
 			bu:  "brew uninstall --zap"
 			crv: "re-add ~/Library/Application\\ Support/Code"
 			cru: "re-add ~/Library/Application\\ Support/Cursor"
-			tg:  "brew update && brew unlink moreutils parallel && brew upgrade moreutils parallel && brew link moreutils && brew link --overwrite parallel && genv --chdir ~ PIP_REQUIRE_VIRTUALENV=false topgrade"
+			tg:  "genv --chdir ~ PIP_REQUIRE_VIRTUALENV=false topgrade"
 			te:  "fd . ~/.Trash --max-depth 1 --exec rm -rf"
 			wsk: "wezterm show-keys --lua"
 		}

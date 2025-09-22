@@ -63,7 +63,6 @@ brew "lua"
 brew "luajit"
 brew "luarocks"
 brew "mas"
-brew "moreutils"
 brew "neovim", args: ["HEAD"]
 brew "nmap"
 brew "nushell"
