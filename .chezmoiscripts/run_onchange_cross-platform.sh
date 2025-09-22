@@ -3,7 +3,10 @@ tic -x <(curl https://raw.githubusercontent.com/wez/wezterm/master/termwiz/data/
 
 cargo binstall --locked --no-confirm \
   cargo-bundle \
-  cargo-update
+  cargo-update \
+  pay-respects \
+  pay-respects-module-request-ai \
+  pay-respects-module-runtime-rules
 
 gh extension install github/gh-copilot
 gh extension install dlvhdr/gh-dash
