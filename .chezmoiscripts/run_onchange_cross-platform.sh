@@ -14,9 +14,6 @@ gh extension install seachicken/gh-poi
 
 gup import
 
-PIP_REQUIRE_VIRTUALENV=false pip3 install --break-system-packages --upgrade --user \
-  pynvim
-
 uv tool install csv2md
 uv tool install git-revise
 uv tool install gitlint-core
