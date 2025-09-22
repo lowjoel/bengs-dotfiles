@@ -37,7 +37,7 @@ aliases: {
 	dh:              "\(dc) ssh -p"
 	dp:              "\(dc) psql --disable-statement-tracking -p"
 	e:               "echo"
-	ep:              "echo ${PATH}"
+	ep:              "echo ${PATH} | tr ': ' '\\n'"
 	g:               "git"
 	gap:             "git all pull"
 	ghd:             "gh dash"
@@ -256,11 +256,9 @@ environmentVariables: {
 	HOMEBREW_CLEANUP_MAX_AGE_DAYS: 0
 	LESS:                          "--quit-if-one-screen --RAW-CONTROL-CHARS"
 	MANPAGER:                      "nvim +Man!"
-	MICRO_TRUECOLOR:               1
 	PIP_REQUIRE_VIRTUALENV:        true
 	PULUMI_SKIP_UPDATE_CHECK:      true
 	RIPGREP_CONFIG_PATH:           "$HOME/.config/ripgrep/config"
-	USQL_SHOW_HOST_INFORMATION:    false
 
 	{
 		_common: {
@@ -271,7 +269,6 @@ environmentVariables: {
 		darwin: _common
 		linux: _common & {
 			AWS_VAULT_BACKEND: "pass"
-			FLYCTL_INSTALL:    "$HOME/.fly"
 		}
 		windows: {
 			LG_CONFIG_FILE:   "$APPDATA\\\\lazygit\\\\config.yml,$APPDATA\\\\lazygit\\\\mocha-lavender.yml"
@@ -311,7 +308,6 @@ paths: list.Concat([{
 	]
 	linux: list.Concat([_wsl_paths, [
 		"~/.temporalio/bin",
-		"$FLYCTL_INSTALL/bin",
 	]])
 	windows: [
 		"~/AppData/Roaming/Python/Python313/Scripts",
