@@ -79,7 +79,6 @@
     "tags": true,
     "worktrees": false
   },
-  "lazygit-vscode.autoMaximizeWindow": true,
   "mise.binPath": "/Users/beng/.local/bin/mise",
   "remote.autoForwardPorts": false,
   "remote.SSH.remotePlatform": {
@@ -95,8 +94,6 @@
   "vscode-neovim.NVIM_APPNAME": "vscode-neovim",
   "vscode-neovim.useWSL": true,
   "window.zoomLevel": 1.1,
-  "windsurf.marketplaceExtensionGalleryServiceURL": "https://marketplace.visualstudio.com/_apis/public/gallery",
-  "windsurf.marketplaceGalleryItemURL": "https://marketplace.visualstudio.com/items",
   "workbench.activityBar.orientation": "vertical",
   "workbench.colorCustomizations": {
     "[Gruvbox Material Dark]": {

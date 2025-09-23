@@ -5,8 +5,6 @@ uv = "uv tool upgrade --all"
 yazi = "ya pkg upgrade"
 {{- if ne .chezmoi.os "linux"}}
 cursor = "cursor --update-extensions"
-kiro = "kiro --update-extensions"
-windsurf = "windsurf --update-extensions"
 {{- end}}
 {{- if ne .chezmoi.os "windows"}}
 steampipe = "steampipe plugin update --all"
