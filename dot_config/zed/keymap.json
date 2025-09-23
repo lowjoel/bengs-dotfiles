@@ -30,8 +30,10 @@
     "bindings": {
       "[ h": "editor::GoToPreviousHunk",
       "] h": "editor::GoToHunk",
+      "g r": "editor::FindAllReferences",
       "shift-h": "pane::ActivatePreviousItem",
       "shift-l": "pane::ActivateNextItem",
+      "space ,": "tab_switcher::Toggle",
       "space -": "pane::SplitDown",
       "space /": [
         "task::Spawn",
@@ -43,6 +45,8 @@
       "space b d": "pane::CloseActiveItem",
       "space c a": "editor::ToggleCodeActions",
       "space c r": "editor::Rename",
+      "space e": "workspace::ToggleLeftDock",
+      "space f f": "file_finder::Toggle",
       "space g f": [
         "task::Spawn",
         {

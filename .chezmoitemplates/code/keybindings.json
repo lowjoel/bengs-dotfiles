@@ -1,23 +1,19 @@
 [
   {
     "key": "ctrl+h",
-    "command": "workbench.action.navigateLeft",
-    "when": "!inQuickOpen && !suggestWidgetVisible && !parameterHintsVisible && !isInDiffEditor"
+    "command": "workbench.action.navigateLeft"
   },
   {
     "key": "ctrl+j",
-    "command": "workbench.action.navigateDown",
-    "when": "!codeActionMenuVisible && !inQuickOpen && !suggestWidgetVisible && !parameterHintsVisible"
+    "command": "workbench.action.navigateDown"
   },
   {
     "key": "ctrl+k",
-    "command": "workbench.action.navigateUp",
-    "when": "!codeActionMenuVisible && !inQuickOpen && !suggestWidgetVisible && !parameterHintsVisible"
+    "command": "workbench.action.navigateUp"
   },
   {
     "key": "ctrl+l",
-    "command": "workbench.action.navigateRight",
-    "when": "!codeActionMenuVisible && !inQuickOpen && !suggestWidgetVisible && !parameterHintsVisible && !isInDiffEditor"
+    "command": "workbench.action.navigateRight"
   },
   {
     "key": "ctrl+s",
@@ -25,8 +21,7 @@
   },
   {
     "key": "ctrl+/",
-    "command": "workbench.action.terminal.toggleTerminal",
-    "when": "terminalFocus"
+    "command": "workbench.action.terminal.toggleTerminal"
   },
   {
     "key": "shift+enter",
