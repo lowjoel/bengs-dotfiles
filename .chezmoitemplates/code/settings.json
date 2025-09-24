@@ -90,26 +90,11 @@
   "terminal.integrated.fontSize": 14,
   "terminal.integrated.mouseWheelZoom": true,
   "typescript.updateImportsOnFileMove.enabled": "always",
-  "vscode-neovim.editorLangIdExclusions": ["magit"],
   "vscode-neovim.NVIM_APPNAME": "vscode-neovim",
   "vscode-neovim.useWSL": true,
   "window.zoomLevel": 1.1,
   "workbench.activityBar.orientation": "vertical",
   "workbench.colorCustomizations": {
-    "[Gruvbox Material Dark]": {
-      "editorIndentGuide.activeBackground1": "#ea6962",
-      "editorIndentGuide.activeBackground2": "#d8a657",
-      "editorIndentGuide.activeBackground3": "#a9b665",
-      "editorIndentGuide.activeBackground4": "#7daea3",
-      "editorIndentGuide.activeBackground5": "#e78a4e",
-      "editorIndentGuide.activeBackground6": "#d3869b",
-      "editorIndentGuide.background1": "#ea6962",
-      "editorIndentGuide.background2": "#d8a657",
-      "editorIndentGuide.background3": "#a9b665",
-      "editorIndentGuide.background4": "#7daea3",
-      "editorIndentGuide.background5": "#e78a4e",
-      "editorIndentGuide.background6": "#d3869b"
-    },
     "[Tokyo Night]": {
       "editorIndentGuide.activeBackground1": "#698cd6",
       "editorIndentGuide.activeBackground2": "#68b3de",
