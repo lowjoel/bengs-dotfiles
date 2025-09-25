@@ -42,6 +42,7 @@
     }
   },
   "relative_line_numbers": true,
+  "soft_wrap": "editor_width",
   "tab_bar": {
     "show_nav_history_buttons": false
   },
