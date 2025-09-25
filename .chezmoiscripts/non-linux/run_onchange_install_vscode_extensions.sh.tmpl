@@ -1,9 +1,9 @@
 #!/usr/bin/env sh
-# {{ include "dot_Brewfile" | sha1sum }}
+# {{ include "dot_homebrew/Brewfile" | sha1sum }}
 editors=(
   cursor
 )
-vscode_installed=$(grep ^vscode "${CHEZMOI_SOURCE_DIR}/dot_Brewfile" | grep -Ev 'configcat.configcat-feature-flags|github.copilot|ms-python.vscode-pylance|ms-python.vscode-python-envs' | cut -d'"' -f2)
+vscode_installed=$(grep ^vscode "${CHEZMOI_SOURCE_DIR}/dot_homebrew/Brewfile" | grep -Ev 'configcat.configcat-feature-flags|github.copilot|ms-python.vscode-pylance|ms-python.vscode-python-envs' | cut -d'"' -f2)
 
 for editor in "${editors[@]}"; do
   editor_installed=$("${editor}" --list-extensions)

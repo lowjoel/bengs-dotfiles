@@ -130,7 +130,7 @@ aliases: {
 			tm:  "\(tns) 0"
 		}
 		darwin: _non_windows & {
-			bd:  "sh -c 'cd ~/.local/share/chezmoi && brew bundle dump --file dot_Brewfile --force && git diff dot_Brewfile'"
+			bd:  "brew bundle dump --force --global && chezmoi re-add ~/.homebrew/Brewfile"
 			bf:  "brew info"
 			bi:  "brew install"
 			bl:  "brew list"

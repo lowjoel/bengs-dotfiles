@@ -52,7 +52,7 @@ if [ ! "${CHEZMOI}" = 1 ]; then
     sudo chown -R "${USER}":admin /usr/local/share/icons /usr/local/share/locale
   fi
 
-  HOMEBREW_GITHUB_API_TOKEN="$(ejson decrypt ~/.local/share/chezmoi/.secrets.ejson | jq -r .github_token_repo)" brew bundle install --file ~/.local/share/chezmoi/dot_Brewfile --no-lock
+  HOMEBREW_GITHUB_API_TOKEN="$(ejson decrypt ~/.local/share/chezmoi/.secrets.ejson | jq -r .github_token_repo)" brew bundle install --file ~/.local/share/chezmoi/dot_homebrew/Brewfile --no-lock
 
   echo "$(whoami) ALL=(root) NOPASSWD: sha256:$(shasum -a 256 "$(command -v kanata)" | cut -d " " -f 1) $(command -v kanata)" | sudo tee /private/etc/sudoers.d/kanata
 
