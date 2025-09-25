@@ -489,6 +489,7 @@ for key, action in pairs({
   ["<C-r>"] = "redo",
   ["<leader>,"] = "workbench.action.showAllEditors",
   ["<leader>-"] = "workbench.action.splitEditorDown",
+  ["<leader>/"] = "television.ToggleTextFinder",
   ["<leader><space>"] = "television.ToggleFileFinder",
   ["<leader>ca"] = "editor.action.codeAction",
   ["<leader>cr"] = "editor.action.rename",
@@ -508,6 +509,10 @@ for key, action in pairs({
     require("vscode").action(action)
   end)
 end
+
+vim.keymap.set("x", "<leader>/", function()
+  require("vscode").action("television.ToggleTextFinder")
+end)
 
 vim.keymap.set("n", "<leader>gf", function()
   require("vscode").eval_async([[
