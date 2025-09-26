@@ -7,7 +7,10 @@ import xbar, { type Options, separator } from 'xbar'
 
 dotenv.config({ path: __dirname + '/.env' })
 
-const searchPullRequests = async (reviewRequestedFilter: string) => {
+const oneWeekAgo = new Date()
+oneWeekAgo.setDate(oneWeekAgo.getDate() - 7)
+
+const searchPullRequests = async (filters: string) => {
   const {
     search: { edges },
   } = (await graphql(
@@ -15,7 +18,9 @@ const searchPullRequests = async (reviewRequestedFilter: string) => {
       {
         search(
           first: 100
-          query: "-author:@me -author:app/dependabot -author:app/renovate is:open ${reviewRequestedFilter} type:pr"
+          query: "-author:@me -author:app/dependabot -author:app/renovate draft:false is:open review:required type:pr updated:>${
+            oneWeekAgo.toISOString().split('.')[0] + 'Z'
+          } ${filters}"
           type: ISSUE
         ) {
           edges {
@@ -96,28 +101,25 @@ const searchPullRequests = async (reviewRequestedFilter: string) => {
 }
 
 const main = async () => {
-  const [backendPRs, v3PRs, userPRs] = await Promise.all(
+  const [authorPRs, backendPRs, v3PRs, userPRs] = await Promise.all(
     [
+      'author:cioban author:darora author:delgado3d author:doublethink author:dragarcia author:kangmingtay',
       'team-review-requested:supabase/backend',
       'team-review-requested:supabase/infra-v3',
       'user-review-requested:@me',
     ].map(searchPullRequests)
   )
 
-  const oneWeekAgo = new Date()
-  oneWeekAgo.setDate(oneWeekAgo.getDate() - 7)
-
   const relevantPRs = _([
+    authorPRs,
     backendPRs.filter(
       ({
         node: {
           files: { edges: fileEdges },
           title,
-          updatedAt,
         },
       }) =>
-        new Date(updatedAt) > oneWeekAgo &&
-        (title.includes('hotfix') || _.sumBy(fileEdges, 'node.additions') <= 2)
+        title.includes('hotfix') || _.sumBy(fileEdges, 'node.additions') <= 10
     ),
     v3PRs,
     userPRs,
