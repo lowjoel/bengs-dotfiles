@@ -47,6 +47,8 @@
 		</array>
 		<key>CPU.Menu.Processes.Count</key>
 		<integer>15</integer>
+		<key>CPU.Menu.Processes.Format</key>
+		<integer>1</integer>
 		<key>CPU.Menu.State</key>
 		<array>
 			<dict>
@@ -118,7 +120,6 @@
 		<key>Combined.Menu.Items</key>
 		<array>
 			<string>weather-hourly</string>
-			<string>cpu-cpu</string>
 			<string>memory-memory</string>
 			<string>disks-physical</string>
 			<string>network-ping</string>
@@ -237,7 +238,7 @@
 		<key>Menu.Theme.Dark</key>
 		<string>system</string>
 		<key>Menubar.Global.ReducePadding</key>
-		<integer>1</integer>
+		<integer>0</integer>
 		<key>Migration.CombinedPowerItems</key>
 		<true/>
 		<key>Migration.Profiles</key>
@@ -357,7 +358,7 @@
 			</dict>
 		</array>
 		<key>Profiles.Settings.default.CPU.Menubar.Enabled</key>
-		<integer>0</integer>
+		<integer>1</integer>
 		<key>Profiles.Settings.default.CPU.Menubar.Items</key>
 		<array>
 			<dict>
