@@ -304,6 +304,7 @@ if strings.HasSuffix(_hostname, "-wsl") {
 }
 paths: list.Concat([{
 	darwin: [
+		"/opt/homebrew/opt/make/libexec/gnubin",
 		"/usr/local/bin",
 	]
 	linux: list.Concat([_wsl_paths, [
