@@ -266,7 +266,9 @@ environmentVariables: {
 			LG_CONFIG_FILE:          "$HOME/.config/lazygit/config.yml,$HOME/.config/lazygit/mocha-lavender.yml"
 			PNPM_HOME:               "$HOME/.local/share/pnpm"
 		}
-		darwin: _common
+		darwin: _common & {
+			THEOS: "~/theos"
+		}
 		linux: _common & {
 			AWS_VAULT_BACKEND: "pass"
 		}
