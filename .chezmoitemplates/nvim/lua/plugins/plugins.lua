@@ -327,13 +327,6 @@ return {
       },
     },
   },
-  {
-    "abecodes/tabout.nvim",
-    event = "InsertCharPre",
-    opts = {
-      act_as_shift_tab = true,
-    },
-  },
   { "wakatime/vim-wakatime" },
   {
     "folke/which-key.nvim",
