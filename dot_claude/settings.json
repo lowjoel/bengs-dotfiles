@@ -1,4 +1,5 @@
 {
+  "alwaysThinkingEnabled": false,
   "includeCoAuthoredBy": false,
   "permissions": {
     "allow": [

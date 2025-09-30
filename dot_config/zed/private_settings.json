@@ -1,10 +1,25 @@
 {
   "agent": {
     "inline_assistant_model": {
-      "provider": "zed.dev",
-      "model": "claude-sonnet-4-thinking"
+      "model": "claude-sonnet-4-thinking",
+      "provider": "zed.dev"
     }
   },
+  "auto_install_extensions": {
+    "biome": true,
+    "catppuccin": true,
+    "catppuccin-blur": true,
+    "catppuccin-icons": true,
+    "docker-compose": true,
+    "dockerfile": true,
+    "git-firefly": true,
+    "html": true,
+    "make": true,
+    "sql": true,
+    "toml": true
+  },
+  "auto_signature_help": true,
+  "autosave": "on_window_change",
   "base_keymap": "Cursor",
   "buffer_font_fallbacks": ["Symbols Nerd Font"],
   "buffer_font_family": "Berkeley Mono",
@@ -16,12 +31,34 @@
   "buffer_font_size": 19,
   "buffer_font_weight": 500,
   "buffer_line_height": "standard",
+  "collaboration_panel": {
+    "button": false
+  },
+  "debugger": {
+    "button": false
+  },
+  "diagnostics": {
+    "inline": {
+      "enabled": true
+    }
+  },
   "double_click_in_multibuffer": "open",
   "edit_predictions": {
     "mode": "eager"
   },
   "features": {
     "edit_prediction_provider": "zed"
+  },
+  "file_types": {
+    "Shell Script": ["*.env"]
+  },
+  "git": {
+    "inline_blame": {
+      "show_commit_summary": true
+    }
+  },
+  "git_panel": {
+    "button": false
   },
   "icon_theme": "Catppuccin Mocha",
   "indent_guides": {
@@ -34,23 +71,83 @@
   },
   "languages": {
     "TypeScript": {
-      "formatter": { "language_server": { "name": "biome" } },
       "code_actions_on_format": {
         "source.fixAll.biome": true,
         "source.organizeImports.biome": true
+      },
+      "formatter": {
+        "language_server": {
+          "name": "biome"
+        }
       }
     }
   },
+  "minimap": {
+    "show": "auto"
+  },
+  "outline_panel": {
+    "button": false
+  },
+  "preview_tabs": {
+    "enable_preview_from_code_navigation": true,
+    "enable_preview_from_file_finder": true
+  },
+  "profiles": {
+    "Catppuccin": {
+      "icon_theme": {
+        "dark": "Catppuccin Mocha",
+        "light": "Catppuccin Latte"
+      },
+      "theme": {
+        "dark": "Catppuccin Mocha",
+        "light": "Catppuccin Latte"
+      }
+    },
+    "Catppuccin (Blur)": {
+      "icon_theme": {
+        "dark": "Catppuccin Mocha",
+        "light": "Catppuccin Latte"
+      },
+      "theme": {
+        "dark": "Catppuccin Mocha (Blur)",
+        "light": "Catppuccin Latte (Blur)"
+      }
+    },
+    "Catppuccin Mocha": {
+      "icon_theme": "Catppuccin Mocha",
+      "theme": "Catppuccin Mocha"
+    },
+    "Catppuccin Mocha (Blur)": {
+      "icon_theme": "Catppuccin Mocha",
+      "theme": "Catppuccin Mocha (Blur)"
+    },
+    "Default": {
+      "icon_theme": "Zed (Default)",
+      "theme": {
+        "dark": "One Dark",
+        "light": "One Light"
+      }
+    }
+  },
+  "project_panel": {
+    "button": false,
+    "entry_spacing": "standard"
+  },
   "relative_line_numbers": true,
+  "scroll_beyond_last_line": "vertical_scroll_margin",
   "soft_wrap": "editor_width",
   "tab_bar": {
-    "show_nav_history_buttons": false
+    "show_nav_history_buttons": false,
+    "show_tab_bar_buttons": false
   },
   "tabs": {
     "file_icons": true,
-    "git_status": true
+    "git_status": true,
+    "show_diagnostics": "all"
   },
   "terminal": {
+    "button": false,
+    "copy_on_select": true,
     "env": {
       "EDITOR": "zed --wait"
     },
@@ -58,13 +155,17 @@
     "font_size": 17,
     "line_height": "standard"
   },
-  "theme": {
-    "dark": "Catppuccin Mocha",
-    "light": "Catppuccin Latte",
-    "mode": "dark"
+  "theme": "Catppuccin Mocha",
+  "title_bar": {
+    "show_branch_icon": true
   },
+  "toolbar": {
+    "quick_actions": false
+  },
+  "use_smartcase_search": true,
   "vim": {
     "use_smartcase_find": true
   },
-  "vim_mode": true
+  "vim_mode": true,
+  "wrap_guides": [80]
 }
