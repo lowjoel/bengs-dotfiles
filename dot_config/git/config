@@ -53,6 +53,8 @@
 	prune = true
 [gpg]
 	format = ssh
+[gpg "ssh"]
+	allowedSignersFile = ~/.ssh/allowed_signers
 [help]
 	autocorrect = prompt
 [init]
