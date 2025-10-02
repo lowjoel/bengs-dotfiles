@@ -7,6 +7,7 @@ git:
     - develop
     - main
     - master
+  overrideGpg: true
   paging:
     pager: delta --dark --hyperlinks-file-link-format lazygit-edit://{path}:{line} --paging never
   parseEmoji: true
