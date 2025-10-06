@@ -555,7 +555,7 @@ local specs = {
       })
     end,
   },
-  { "vague2k/vague.nvim" },
+  { "vague-theme/vague.nvim" },
   {
     "Mofiqul/vscode.nvim",
     opts = {
