@@ -79,7 +79,7 @@
     "tags": true,
     "worktrees": false
   },
-  "mise.binPath": "/Users/beng/.local/bin/mise",
+  "mise.binPath": "/opt/homebrew/opt/mise/bin/mise",
   "remote.autoForwardPorts": false,
   "remote.SSH.remotePlatform": {
     "dev-wsl": "linux"
