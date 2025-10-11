@@ -11,6 +11,8 @@ setopt SHARE_HISTORY
 
 fpath+=~/.config/zsh/zsh-completions/src
 
+bindkey -e
+
 ABBR_AUTOLOAD=0
 ABBR_DEBUG=0
 source ~/.config/zsh/zsh-abbr/zsh-abbr.plugin.zsh
