@@ -1,4 +1,12 @@
 {{- template "generated-posix-shell-rc.sh.tmpl" . -}}
+
+autoload -U compinit
+if [ "$(find ~/.zcompdump -mtime 1)" ] ; then
+  compinit
+  zcompile ~/.zcompdump
+fi
+compinit -C
+
 {{- if lookPath "atuin" }}
 {{output "atuin" "init" "zsh"}}
 {{end -}}

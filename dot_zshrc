@@ -20,18 +20,11 @@ source ~/.config/zsh/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zs
 ZSH_WINDOW_TITLE_DIRECTORY_DEPTH=0
 source ~/.config/zsh/zsh-window-title/zsh-window-title.zsh
 
-autoload -U compinit
-if [ "$(find ~/.zcompdump -mtime 1)" ] ; then
-  compinit
-  zcompile ~/.zcompdump
-fi
-compinit -C
+source ~/.config/zsh/generated.zsh
 
 source ~/.config/zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
 source ~/.config/zsh/fzf-tab/fzf-tab.plugin.zsh
-
-source ~/.config/zsh/generated.zsh
 
 # zprof
