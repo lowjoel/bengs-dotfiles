@@ -22,6 +22,7 @@
       "editorIndentGuide.background6": "mauve"
     }
   },
+  "chat.commandCenter.enabled": false,
   "chat.editor.fontSize": 14,
   "cSpell.includeRegExpList": ["CStyleComment"],
   "cSpell.userWords": [
@@ -93,6 +94,7 @@
   "typescript.updateImportsOnFileMove.enabled": "always",
   "vscode-neovim.NVIM_APPNAME": "vscode-neovim",
   "vscode-neovim.useWSL": true,
+  "window.commandCenter": false,
   "window.zoomLevel": 1.1,
   "workbench.activityBar.orientation": "vertical",
   "workbench.colorCustomizations": {
