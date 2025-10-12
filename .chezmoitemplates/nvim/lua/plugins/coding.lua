@@ -198,7 +198,6 @@ return {
   {
     "nvim-treesitter/nvim-treesitter",
     opts = {
-      auto_install = true,
       ensure_installed = {
         "clojure",
         "cue",
@@ -210,36 +209,6 @@ return {
         "pem",
         "ssh_config",
         "sql",
-        "toml",
-      },
-      incremental_selection = {
-        keymaps = {
-          node_decremental = "V",
-          node_incremental = "v",
-        },
-      },
-      indent = {
-        disable = { "yaml" },
-      },
-      matchup = {
-        disable_virtual_text = true,
-        enable = true,
-      },
-      textobjects = {
-        select = {
-          enable = true,
-          keymaps = {
-            ["ql"] = {
-              desc = "Select assignment LHS",
-              query = "@assignment.lhs",
-            },
-            ["qr"] = {
-              desc = "Select assignment RHS",
-              query = "@assignment.rhs",
-            },
-          },
-          lookahead = true,
-        },
       },
     },
   },
@@ -285,5 +254,21 @@ return {
       "typescriptreact",
     },
     opts = {},
+  },
+  {
+    "MeanderingProgrammer/treesitter-modules.nvim",
+    dependencies = "nvim-treesitter/nvim-treesitter",
+    event = "LazyFile",
+    ---@module 'treesitter-modules'
+    ---@type ts.mod.UserConfig
+    opts = {
+      incremental_selection = {
+        enable = true,
+        keymaps = {
+          node_decremental = "V",
+          node_incremental = "v",
+        },
+      },
+    },
   },
 }

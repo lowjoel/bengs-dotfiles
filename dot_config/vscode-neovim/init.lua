@@ -132,7 +132,40 @@ require("lazy").setup({
   {
     "nvim-mini/mini.ai",
     event = "VeryLazy",
+    opts = function()
+      local gen_spec = require("mini.ai").gen_spec
+
+      return {
+        custom_textobjects = {
+          c = gen_spec.treesitter({ a = "@class.outer", i = "@class.inner" }), -- class
+          d = { "%f[%d]%d+" }, -- digits
+          e = { -- Word with case
+            {
+              "%u[%l%d]+%f[^%l%d]",
+              "%f[%S][%l%d]+%f[^%l%d]",
+              "%f[%P][%l%d]+%f[^%l%d]",
+              "^[%l%d]+%f[^%l%d]",
+            },
+            "^().*()$",
+          },
+          f = gen_spec.treesitter({
+            a = "@function.outer",
+            i = "@function.inner",
+          }), -- function
+          g = require("mini.extra").gen_ai_spec.buffer(), -- buffer
+          o = gen_spec.treesitter({ -- code block
+            a = { "@block.outer", "@conditional.outer", "@loop.outer" },
+            i = { "@block.inner", "@conditional.inner", "@loop.inner" },
+          }),
+          t = { "<([%p%w]-)%f[^<%w][^<>]->.-</%1>", "^<.->().*()</[^/]->$" }, -- tags
+          u = gen_spec.function_call(), -- u for "Usage"
+          U = gen_spec.function_call({ name_pattern = "[%w_]" }), -- without dot in function name
+        },
+        n_lines = 500,
+      }
+    end,
   },
+  { "nvim-mini/mini.extra" },
   {
     "nvim-mini/mini.move",
     keys = function()
@@ -270,37 +303,14 @@ require("lazy").setup({
   },
   {
     "nvim-treesitter/nvim-treesitter",
+    branch = "main",
     build = ":TSUpdate",
-    config = function(_, opts)
-      require("nvim-treesitter.configs").setup(opts)
-    end,
-    dependencies = "nvim-treesitter/nvim-treesitter-textobjects",
     event = "VeryLazy",
-    opts = {
-      ensure_installed = {
-        "javascript",
-        "json",
-        "jsonc",
-        "lua",
-        "markdown",
-        "tsx",
-        "typescript",
-        "yaml",
-      },
-      highlight = {
-        enable = false,
-      },
-      incremental_selection = {
-        enable = true,
-        keymaps = {
-          node_decremental = "V",
-          node_incremental = "v",
-        },
-      },
-      indent = {
-        enable = true,
-      },
-    },
+  },
+  {
+    "nvim-treesitter/nvim-treesitter-textobjects",
+    branch = "main",
+    event = "VeryLazy",
   },
   {
     "chrisgrieser/nvim-various-textobjs",
@@ -391,6 +401,46 @@ require("lazy").setup({
     opts = {
       max_join_length = 1000,
       use_default_keymaps = false,
+    },
+  },
+  {
+    "MeanderingProgrammer/treesitter-modules.nvim",
+    dependencies = "nvim-treesitter/nvim-treesitter",
+    ---@module 'treesitter-modules'
+    ---@type ts.mod.UserConfig
+    opts = {
+      ensure_installed = {
+        "bash",
+        "clojure",
+        "cue",
+        "fennel",
+        "hcl",
+        "hjson",
+        "javascript",
+        "json",
+        "jsonc",
+        "just",
+        "lua",
+        "make",
+        "markdown",
+        "pem",
+        "sql",
+        "ssh_config",
+        "toml",
+        "tsx",
+        "typescript",
+        "yaml",
+      },
+      highlight = {
+        enable = true,
+      },
+      incremental_selection = {
+        enable = true,
+        keymaps = {
+          node_decremental = "V",
+          node_incremental = "v",
+        },
+      },
     },
   },
   {
