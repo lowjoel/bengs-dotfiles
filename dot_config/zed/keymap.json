@@ -86,8 +86,9 @@
   },
   {
     "bindings": {
+      "B": "vim::AnyBrackets",
       "b": "vim::MiniBrackets",
-      "q": "vim::MiniQuotes"
+      "Q": "vim::AnyQuotes"
     },
     "context": "vim_operator == a || vim_operator == i || vim_operator == cs"
   },
