@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+tmpfile=$(mktemp)
+shellharden --transform '' >"${tmpfile}"
+shellcheck --format diff "${tmpfile}" | patch --output - --silent "${tmpfile}" | shfmt
+rm -f "${tmpfile}"

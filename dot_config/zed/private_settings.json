@@ -6,6 +6,7 @@
     }
   },
   "auto_install_extensions": {
+    "basher": true,
     "biome": true,
     "catppuccin": true,
     "catppuccin-blur": true,
@@ -70,6 +71,30 @@
     "enabled": true
   },
   "languages": {
+    "Shell Script": {
+      "formatter": [
+        {
+          "external": {
+            "arguments": ["--transform", ""],
+            "command": "shellharden"
+          }
+        },
+        {
+          "external": {
+            "arguments": [
+              "-c",
+              "f=$(<&0); shellcheck --format diff =(<<<$f) | patch --output - --silent =(<<<$f)"
+            ],
+            "command": "zsh"
+          }
+        },
+        {
+          "language_server": {
+            "name": "bash-language-server"
+          }
+        }
+      ]
+    },
     "TypeScript": {
       "code_actions_on_format": {
         "source.fixAll.biome": true,
@@ -140,6 +165,7 @@
     "show_nav_history_buttons": false,
     "show_tab_bar_buttons": false
   },
+  "tab_size": 2,
   "tabs": {
     "file_icons": true,
     "git_status": true,

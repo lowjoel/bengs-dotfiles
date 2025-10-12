@@ -5,6 +5,7 @@
   "[shellscript]": {
     "editor.defaultFormatter": "mads-hartmann.bash-ide-vscode"
   },
+  "bashIde.shfmt.path": "shellharden-shellcheck-shfmt",
   "catppuccin.customUIColors": {
     "all": {
       "editorIndentGuide.activeBackground1": "red",
@@ -111,6 +112,8 @@
     }
   },
   "workbench.colorTheme": "",
+  "workbench.editor.editorActionsLocation": "titleBar",
   "workbench.iconTheme": "",
+  "workbench.layoutControl.enabled": false,
   "workbench.startupEditor": "none"
 }
