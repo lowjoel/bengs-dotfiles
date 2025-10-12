@@ -127,9 +127,9 @@ return {
       { "gR", desc = "Replace operator" },
       { "gR", desc = "Replace selection", mode = "x" },
       { "gRR", desc = "Replace line" },
-      { "gS", desc = "Sort operator" },
-      { "gS", desc = "Sort selection", mode = "x" },
-      { "gSS", desc = "Sort line" },
+      { "gs", desc = "Sort operator" },
+      { "gs", desc = "Sort selection", mode = "x" },
+      { "gss", desc = "Sort line" },
       { "gx", desc = "Exchange operator" },
       { "gx", desc = "Exchange selection", mode = "x" },
       { "gxx", desc = "Exchange line" },
@@ -149,7 +149,24 @@ return {
             end,
           })
         end,
-        prefix = "gS",
+      },
+    },
+  },
+  {
+    "nvim-mini/mini.surround",
+    keys = {
+      { "yzz", "yz_", remap = true },
+      { "z", ":<C-u>lua MiniSurround.add('visual')<cr>", mode = "x" },
+    },
+    opts = {
+      mappings = {
+        add = "yz",
+        delete = "dz",
+        find = "gzf",
+        find_left = "gzF",
+        highlight = "gzh",
+        replace = "cz",
+        update_n_lines = "gzn",
       },
     },
   },

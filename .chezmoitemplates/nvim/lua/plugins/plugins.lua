@@ -335,6 +335,8 @@ return {
       opts.spec[1] = util.filter(opts.spec[1], function(spec)
         if spec[1] == "<leader>gh" then
           spec[1] = "<leader>h"
+        elseif spec[1] == "gs" then
+          spec[1] = "gz"
         end
 
         return spec[1] ~= "gx"

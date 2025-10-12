@@ -75,12 +75,14 @@
       "s": "vim::PushSneak",
       "shift-s": "vim::PushSneakBackward"
     },
-    "context": "vim_mode == normal || vim_mode == visual"
+    "context": "vim_mode == normal || vim_mode == visual || vim_operator == c || vim_operator == d || vim_operator == y"
   },
   {
     "bindings": {
+      "g s": "editor::SortLinesCaseInsensitive",
       "v": "editor::SelectLargerSyntaxNode",
-      "V": "editor::SelectSmallerSyntaxNode"
+      "V": "editor::SelectSmallerSyntaxNode",
+      "z": "vim::PushAddSurrounds"
     },
     "context": "vim_mode == visual && !menu"
   },
@@ -91,6 +93,30 @@
       "Q": "vim::AnyQuotes"
     },
     "context": "vim_operator == a || vim_operator == i || vim_operator == cs"
+  },
+  {
+    "bindings": {
+      "z": ["vim::PushChangeSurrounds", {}]
+    },
+    "context": "vim_operator == c"
+  },
+  {
+    "bindings": {
+      "z": "vim::PushDeleteSurrounds"
+    },
+    "context": "vim_operator == d"
+  },
+  {
+    "bindings": {
+      "z": "vim::PushAddSurrounds"
+    },
+    "context": "vim_operator == y"
+  },
+  {
+    "bindings": {
+      "z": "vim::CurrentLine"
+    },
+    "context": "vim_operator == ys"
   },
   {
     "bindings": {
