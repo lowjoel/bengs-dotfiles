@@ -29,32 +29,64 @@ require("lazy").setup({
 
       vim.list_extend(require("dial.config").augends.group.default, {
         augend.constant.alias.bool,
-        augend.constant.new({ elements = { "True", "False" } }),
+        augend.constant.new({ elements = { "&&", "||" }, word = false }),
         augend.constant.new({ elements = { "and", "or" } }),
+        augend.constant.new({ elements = { "const", "let" } }),
+        augend.constant.new({ elements = { "False", "True" } }),
       })
     end,
     keys = {
       {
         "<C-a>",
-        "<Plug>(dial-increment)",
-        mode = { "n", "x" },
+        function()
+          require("dial.map").manipulate("increment", "normal")
+        end,
       },
       {
         "<C-x>",
-        "<Plug>(dial-decrement)",
-        mode = { "n", "x" },
+        function()
+          require("dial.map").manipulate("decrement", "normal")
+        end,
       },
       {
         "g<C-a>",
-        "g<Plug>(dial-increment)",
-        mode = { "n", "x" },
-        remap = true,
+        function()
+          require("dial.map").manipulate("increment", "gnormal")
+        end,
       },
       {
         "g<C-x>",
-        "g<Plug>(dial-decrement)",
-        mode = { "n", "x" },
-        remap = true,
+        function()
+          require("dial.map").manipulate("decrement", "gnormal")
+        end,
+      },
+      {
+        "<C-a>",
+        function()
+          require("dial.map").manipulate("increment", "visual")
+        end,
+        mode = "x",
+      },
+      {
+        "<C-x>",
+        function()
+          require("dial.map").manipulate("decrement", "visual")
+        end,
+        mode = "x",
+      },
+      {
+        "g<C-a>",
+        function()
+          require("dial.map").manipulate("increment", "gvisual")
+        end,
+        mode = "x",
+      },
+      {
+        "g<C-x>",
+        function()
+          require("dial.map").manipulate("decrement", "gvisual")
+        end,
+        mode = "x",
       },
     },
   },
