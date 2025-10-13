@@ -122,6 +122,18 @@ require("lazy").setup({
           require("flash").treesitter_search()
         end,
       },
+      {
+        "<C-space>",
+        mode = { "n", "o", "x" },
+        function()
+          require("flash").treesitter({
+            actions = {
+              ["<c-space>"] = "next",
+              ["<BS>"] = "prev",
+            },
+          })
+        end,
+      },
     },
     opts = {
       highlight = {

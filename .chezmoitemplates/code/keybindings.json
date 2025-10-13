@@ -20,6 +20,12 @@
     "command": "workbench.action.files.save"
   },
   {
+    "key": "ctrl+space",
+    "command": "vscode-neovim.send",
+    "args": "<C-space>",
+    "when": "editorTextFocus && neovim.mode != insert"
+  },
+  {
     "key": "ctrl+/",
     "command": "workbench.action.terminal.toggleTerminal"
   },
