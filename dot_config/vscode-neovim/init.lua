@@ -364,7 +364,6 @@ require("lazy").setup({
         aS = { "outer", "subword" },
         C = { "toNextClosingBracket" },
         Q = { "toNextQuotationMark" },
-        gG = { "entireBuffer" },
         i_ = { "inner", "lineCharacterwise" },
         a_ = { "outer", "lineCharacterwise" },
         iv = { "inner", "value" },
