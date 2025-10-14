@@ -58,6 +58,7 @@ local fonts = {
     style = "Normal",
     weight = "Medium",
   },
+  { family = "Comic Code" },
   { family = "MonoLisa Variable" },
   { family = "PragmataPro Mono Liga" },
 }
@@ -65,6 +66,9 @@ local font_rules = {
   {
     font_size = 19,
     style = "Oblique",
+  },
+  {
+    font_size = 19,
   },
   {
     font_size = 17,
@@ -79,7 +83,7 @@ local font_rules = {
     },
   },
 }
-local font_index = 1
+local font_index = 2
 local font = fonts[font_index]
 local font_rule = font_rules[font_index]
 

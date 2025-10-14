@@ -23,12 +23,13 @@
   "autosave": "on_window_change",
   "base_keymap": "Cursor",
   "buffer_font_fallbacks": ["Symbols Nerd Font"],
-  "buffer_font_family": "Berkeley Mono",
-  "buffer_font_features": {
-    "calt": false,
-    "ss02": true,
-    "ss04": true
-  },
+  // "buffer_font_family": "Berkeley Mono",
+  // "buffer_font_features": {
+  //   "calt": false,
+  //   "ss02": true,
+  //   "ss04": true
+  // },
+  "buffer_font_family": "Comic Code Ligatures",
   "buffer_font_size": 19,
   "buffer_font_weight": 500,
   "buffer_line_height": "standard",
