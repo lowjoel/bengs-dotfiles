@@ -53,6 +53,7 @@
   "editor.fontLigatures": true,
   "editor.fontSize": 14,
   "editor.formatOnSave": true,
+  "editor.guides.bracketPairs": true,
   "editor.lineNumbers": "relative",
   "editor.minimap.autohide": "mouseover",
   "editor.mouseWheelZoom": true,
