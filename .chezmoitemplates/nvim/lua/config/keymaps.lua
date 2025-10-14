@@ -89,6 +89,16 @@ Snacks.toggle({
   set = util.set_virtual_lines,
 }):map("<leader>uv")
 
+Snacks.toggle({
+  name = "Transparency",
+  get = function()
+    return vim.g.transparent_enabled
+  end,
+  set = function(state)
+    require("transparent").toggle(state)
+  end,
+}):map("<leader>up")
+
 vim.keymap.set("n", "<leader>cU", function()
   util.async_run_sh(
     "chezmoi update --apply=false; chezmoi init; chezmoi apply --keep-going --exclude scripts; chezmoi apply --keep-going --include scripts"
