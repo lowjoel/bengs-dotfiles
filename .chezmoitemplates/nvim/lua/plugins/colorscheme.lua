@@ -333,6 +333,17 @@ local specs = {
     supports_light_background = true,
   },
   {
+    "nvim-mini/mini.hues",
+    colors_names = {
+      "miniautumn",
+      "minispring",
+      "minisummer",
+      "miniwinter",
+      "randomhue",
+    },
+    supports_light_background = true,
+  },
+  {
     "polirritmico/monokai-nightasty.nvim",
     supports_light_background = true,
   },
