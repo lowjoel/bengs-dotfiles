@@ -49,7 +49,6 @@ Library/
 .ansible.cfg
 .chezmoiscripts/linux/*
 .gnupg/
-.local/share/fonts
 .password-store/
 {{ end }}
 

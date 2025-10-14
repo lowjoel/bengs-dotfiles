@@ -1,8 +1,8 @@
 [submodule "dot_aws"]
 	path = dot_aws
 	url = https://github.com/thebengeu/dot_aws.git
-[submodule "dot_local/share/fonts"]
-	path = dot_local/share/fonts
+[submodule "Library/Fonts"]
+	path = Library/Fonts
 	url = https://github.com/thebengeu/fonts.git
 [submodule "private_dot_gnupg"]
 	path = private_dot_gnupg

@@ -1,4 +1,4 @@
-{{ range joinPath .chezmoi.sourceDir "dot_local/share/fonts/*" | glob }}
+{{ range joinPath .chezmoi.sourceDir "Library/Fonts/*" | glob }}
 # {{ include . | sha1sum }}
 {{ end}}
 if (-Not ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator))
@@ -14,7 +14,7 @@ if (-Not ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdent
   Exit
 }
 
-$fontFolder = "$Env:USERPROFILE\.local\share\chezmoi\dot_local\share\fonts"
+$fontFolder = "$Env:USERPROFILE\.local\share\chezmoi\Library\Fonts"
 $shellFolder = (New-Object -COMObject Shell.Application).Namespace($fontFolder)
 
 foreach ($fontFile in Get-ChildItem $fontFolder)
