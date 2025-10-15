@@ -267,7 +267,8 @@ environmentVariables: {
 			PNPM_HOME:               "$HOME/.local/share/pnpm"
 		}
 		darwin: _common & {
-			THEOS: "~/theos"
+			AWS_VAULT_KEYCHAIN_NAME: "login"
+			THEOS:                   "~/theos"
 		}
 		linux: _common & {
 			AWS_VAULT_BACKEND: "pass"
