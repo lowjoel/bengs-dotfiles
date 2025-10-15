@@ -22,7 +22,8 @@
       "b": "vim::PreviousSubwordStart",
       "e": "vim::NextSubwordEnd",
       "g e": "vim::PreviousSubwordEnd",
-      "w": "vim::NextSubwordStart"
+      "w": "vim::NextSubwordStart",
+      "x": "vim::PushReplaceWithRegister"
     },
     "context": "VimControl && !menu && vim_mode != operator"
   },
@@ -82,9 +83,10 @@
       "g s": "editor::SortLinesCaseInsensitive",
       "v": "editor::SelectLargerSyntaxNode",
       "V": "editor::SelectSmallerSyntaxNode",
+      "x": ["vim::Paste", { "preserve_clipboard": true }],
       "z": "vim::PushAddSurrounds"
     },
-    "context": "vim_mode == visual && !menu"
+    "context": "vim_mode == visual"
   },
   {
     "bindings": {
@@ -105,6 +107,12 @@
       "z": "vim::PushDeleteSurrounds"
     },
     "context": "vim_operator == d"
+  },
+  {
+    "bindings": {
+      "x": "vim::CurrentLine"
+    },
+    "context": "vim_operator == gR"
   },
   {
     "bindings": {
