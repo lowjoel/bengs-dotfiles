@@ -191,7 +191,8 @@
   },
   "use_smartcase_search": true,
   "vim": {
-    "use_smartcase_find": true
+    "use_smartcase_find": true,
+    "use_system_clipboard": "on_yank"
   },
   "vim_mode": true,
   "wrap_guides": [80]
