@@ -120,10 +120,12 @@
 		<key>Combined.Menu.Items</key>
 		<array>
 			<string>weather-hourly</string>
+			<string>cpu-cpu</string>
 			<string>memory-memory</string>
 			<string>disks-physical</string>
 			<string>network-ping</string>
 			<string>sensors-sensors</string>
+			<string>battery-combined</string>
 			<string>time-cities</string>
 		</array>
 		<key>Combined.Menu.Sensors.Items</key>
@@ -328,13 +330,15 @@
 				<key>uuid</key>
 				<string>0F584C28-E0FA-4241-AB17-D0D7A5057AC6</string>
 				<key>value</key>
-				<string>10 GB</string>
+				<string>10</string>
 			</dict>
 		</array>
 		<key>Profiles.Available.identifier</key>
 		<string>default</string>
+		<key>Profiles.Settings.default.Battery.Menubar.DetailedState</key>
+		<integer>0</integer>
 		<key>Profiles.Settings.default.Battery.Menubar.Enabled</key>
-		<integer>1</integer>
+		<integer>0</integer>
 		<key>Profiles.Settings.default.Battery.Menubar.Items.Draining</key>
 		<array>
 			<dict>
@@ -358,7 +362,7 @@
 			</dict>
 		</array>
 		<key>Profiles.Settings.default.CPU.Menubar.Enabled</key>
-		<integer>1</integer>
+		<integer>0</integer>
 		<key>Profiles.Settings.default.CPU.Menubar.Items</key>
 		<array>
 			<dict>
@@ -376,11 +380,7 @@
 		<array>
 			<dict>
 				<key>source</key>
-				<integer>4</integer>
-				<key>subtype</key>
-				<integer>7</integer>
-				<key>type</key>
-				<integer>7</integer>
+				<integer>21</integer>
 			</dict>
 		</array>
 		<key>Profiles.Settings.default.Disks.Menubar.Enabled</key>
