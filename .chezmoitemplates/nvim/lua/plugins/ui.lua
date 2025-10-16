@@ -52,18 +52,6 @@ return {
     end,
   },
   {
-    "Bekaboo/deadcolumn.nvim",
-    opts = {
-      blending = {
-        threshold = 1,
-      },
-      scope = "visible",
-      warning = {
-        offset = 999,
-      },
-    },
-  },
-  {
     "folke/edgy.nvim",
     opts = {
       animate = { enabled = false },
@@ -173,6 +161,12 @@ return {
       extra_groups = {
         "NormalFloat",
       },
+    },
+  },
+  {
+    "lukas-reineke/virt-column.nvim",
+    opts = {
+      char = "▕",
     },
   },
   {
