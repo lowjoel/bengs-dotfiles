@@ -14,6 +14,7 @@ vim.g.root_spec = {
 }
 vim.g.snacks_animate = false
 
+vim.opt.colorcolumn = "80"
 vim.opt.fillchars = { eob = " " }
 vim.opt.gdefault = true
 vim.opt.guifont = "MonoLisaVariable Nerd Font:h"
