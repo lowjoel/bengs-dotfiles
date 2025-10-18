@@ -192,7 +192,7 @@
   "use_smartcase_search": true,
   "vim": {
     "use_smartcase_find": true,
-    "use_system_clipboard": "on_yank"
+    "use_system_clipboard": "never"
   },
   "vim_mode": true,
   "wrap_guides": [80]

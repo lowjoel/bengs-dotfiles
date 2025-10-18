@@ -34,6 +34,7 @@
       "g r": "editor::FindAllReferences",
       "shift-h": "pane::ActivatePreviousItem",
       "shift-l": "pane::ActivateNextItem",
+      "shift-y": ["workspace::SendKeystrokes", "y $"],
       "space ,": "tab_switcher::Toggle",
       "space -": "pane::SplitDown",
       "space /": [
@@ -61,13 +62,15 @@
         }
       ],
       "space q q": "zed::Quit",
+      "space shift-y": ["workspace::SendKeystrokes", "\" + shift-y"],
       "space space": [
         "task::Spawn",
         {
           "task_name": "tv files"
         }
       ],
-      "space w d": "pane::CloseAllItems"
+      "space w d": "pane::CloseAllItems",
+      "space y": ["workspace::SendKeystrokes", "\" + y"]
     },
     "context": "vim_mode == normal && !menu"
   },
@@ -81,6 +84,8 @@
   {
     "bindings": {
       "g s": "editor::SortLinesCaseInsensitive",
+      "space shift-y": ["workspace::SendKeystrokes", "\" + shift-y"],
+      "space y": ["workspace::SendKeystrokes", "\" + y"],
       "v": "editor::SelectLargerSyntaxNode",
       "V": "editor::SelectSmallerSyntaxNode",
       "x": ["vim::Paste", { "preserve_clipboard": true }],
