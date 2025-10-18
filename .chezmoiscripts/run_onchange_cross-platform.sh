@@ -24,24 +24,14 @@ uv tool install tox
 uv tool install virtualenv
 
 pnpm add --global \
-  @anthropic-ai/claude-code \
-  @google/gemini-cli \
-  @openai/codex \
-  @vscode/vsce \
   ccmanager \
   ccstatusline \
-  ccusage \
   codebuff \
   codemod \
-  npm-check-updates \
-  opencode-ai \
   pino-pretty \
   pm2 \
-  prettier \
   sort-json \
-  sort-package-json \
-  sql-formatter \
-  trash-cli
+  sort-package-json
 
 if hash ya 2>/dev/null; then
   ya pkg add yazi-rs/flavors:catppuccin-mocha 2>/dev/null || true
