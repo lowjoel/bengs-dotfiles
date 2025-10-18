@@ -178,7 +178,6 @@ vim.api.nvim_create_autocmd("TextChanged", {
 
 if vim.env.TITLE_PREFIX == "wsl:" then
   vim.schedule(function()
-    vim.opt.clipboard = "unnamedplus"
     vim.g.clipboard = {
       copy = {
         ["*"] = { "win32yank.exe", "-i", "--crlf" },
@@ -194,8 +193,6 @@ if vim.env.TITLE_PREFIX == "wsl:" then
 elseif vim.env.SSH_CONNECTION then
   local maybe_create_osc52_autocmd = function()
     vim.schedule(function()
-      vim.opt.clipboard = ""
-
       local copy = require("vim.ui.clipboard.osc52").copy("+")
 
       vim.api.nvim_create_autocmd("TextYankPost", {

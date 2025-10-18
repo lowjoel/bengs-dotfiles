@@ -4,7 +4,6 @@ vim.g.loaded_python3_provider = 0
 vim.g.loaded_ruby_provider = 0
 vim.g.mapleader = " "
 
-vim.opt.clipboard = "unnamedplus"
 vim.opt.gdefault = true
 vim.opt.report = 999
 
@@ -632,3 +631,6 @@ vim.keymap.set("n", "<leader>gg", function()
     })
   ]])
 end)
+
+vim.keymap.set({ "n", "x" }, "<leader>y", '"+y')
+vim.keymap.set({ "n", "x" }, "<leader>Y", '"+y$')

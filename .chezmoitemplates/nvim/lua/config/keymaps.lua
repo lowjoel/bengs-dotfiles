@@ -99,6 +99,14 @@ Snacks.toggle({
   end,
 }):map("<leader>up")
 
+vim.keymap.set({ "n", "x" }, "<leader>y", '"+y', { desc = "Yank (Clipboard)" })
+vim.keymap.set(
+  { "n", "x" },
+  "<leader>Y",
+  '"+y$',
+  { desc = "Yank to End of Line (Clipboard)" }
+)
+
 vim.keymap.set("n", "<leader>cU", function()
   util.async_run_sh(
     "chezmoi update --apply=false; chezmoi init; chezmoi apply --keep-going --exclude scripts; chezmoi apply --keep-going --include scripts"
