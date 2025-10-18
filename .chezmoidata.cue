@@ -222,6 +222,7 @@ aliases: {
 		P:   "push"
 		rh:  "reset --hard HEAD"
 		rv:  "remote -v"
+		s:   "status"
 	}
 
 	for gitAlias, command in _gitAliases {
