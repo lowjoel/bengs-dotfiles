@@ -63,6 +63,7 @@
   "editor.lineNumbers": "relative",
   "editor.minimap.autohide": "mouseover",
   "editor.mouseWheelZoom": true,
+  "editor.rulers": [80],
   "editor.wordWrap": "on",
   "explorer.confirmDelete": false,
   "explorer.confirmDragAndDrop": false,
@@ -74,6 +75,7 @@
   "git.autofetch": true,
   "git.enableSmartCommit": true,
   "gitlens.ai.model": "vscode",
+  "gitlens.ai.vscode.model": "copilot:claude-sonnet-4.5",
   "gitlens.gitCommands.skipConfirmations": ["switch:command"],
   "gitlens.views.scm.grouped.views": {
     "branches": true,
