@@ -25,7 +25,7 @@
 	verbose = true
 [core]
 	fsmonitor = true
-	pager = delta
+	pager = delta $([ "${COLUMNS}" -gt 130 ] && echo --side-by-side)
 	untrackedCache = true
 [credential "https://gist.github.com"]
 	helper = !gh auth git-credential

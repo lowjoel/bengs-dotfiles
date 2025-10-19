@@ -9,7 +9,7 @@ git:
     - master
   overrideGpg: true
   paging:
-    pager: delta --dark --hyperlinks-file-link-format lazygit-edit://{path}:{line} --paging never
+    pager: delta --dark --hyperlinks-file-link-format lazygit-edit://{path}:{line} --paging never $([ "${COLUMNS}" -gt 130 ] && echo --side-by-side)
   parseEmoji: true
 gui:
   authorColors:
@@ -43,6 +43,7 @@ gui:
   showBottomLine: false
   showDivergenceFromBaseBranch: arrowAndNumber
   showNumstatInFilesView: true
+  sidePanelWidth: 0.2
   skipDiscardChangeWarning: true
   skipNoStagedFilesWarning: true
   skipRewordInEditorWarning: true
