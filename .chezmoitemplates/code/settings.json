@@ -63,7 +63,6 @@
   "editor.lineNumbers": "relative",
   "editor.minimap.autohide": "mouseover",
   "editor.mouseWheelZoom": true,
-  "editor.rulers": [80],
   "editor.wordWrap": "on",
   "explorer.confirmDelete": false,
   "explorer.confirmDragAndDrop": false,

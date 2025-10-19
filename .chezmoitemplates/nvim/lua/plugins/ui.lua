@@ -164,12 +164,6 @@ return {
     },
   },
   {
-    "lukas-reineke/virt-column.nvim",
-    opts = {
-      char = "▕",
-    },
-  },
-  {
     "mcauley-penney/visual-whitespace.nvim",
     keys = { "v", "V", "<C-v>" },
   },
