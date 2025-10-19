@@ -320,6 +320,8 @@ return {
       },
       styles = {
         lazygit = {
+          height = 0,
+          width = 0,
           wo = {
             winblend = 10,
           },
