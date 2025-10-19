@@ -620,13 +620,23 @@ end)
 
 vim.keymap.set("n", "<leader>gg", function()
   require("vscode").eval_async([[
-    vscode.window.createTerminal({
+    const lazygitTerminal = vscode.window.createTerminal({
       env: {
         GIT_EDITOR: 'code'
       },
       location: vscode.TerminalLocation.Editor,
       shellPath: 'lazygit'
     })
+    vscode.window.onDidCloseTerminal((terminal) => {
+      if (terminal === lazygitTerminal) {
+        vscode.commands.executeCommand(
+          'workbench.action.toggleMaximizeEditorGroup'
+        )
+      }
+    })
+    vscode.commands.executeCommand(
+      'workbench.action.maximizeEditorHideSidebar'
+    )
   ]])
 end)
 
