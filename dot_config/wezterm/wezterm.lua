@@ -58,7 +58,7 @@ local fonts = {
     style = "Normal",
     weight = "Medium",
   },
-  { family = "Comic Code" },
+  { family = "Comic Code Ligatures" },
   { family = "MonoLisa Variable" },
   { family = "PragmataPro Mono Liga" },
 }

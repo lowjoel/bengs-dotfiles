@@ -18,8 +18,8 @@ vim.opt.clipboard = ""
 vim.opt.colorcolumn = "80"
 vim.opt.fillchars = { eob = " " }
 vim.opt.gdefault = true
-vim.opt.guifont = "MonoLisaVariable Nerd Font:h"
-  .. (jit.os == "OSX" and "17" or "13")
+vim.opt.guifont = "Comic Code Ligatures,Symbols Nerd Font:h"
+  .. (jit.os == "OSX" and "19" or "15")
 vim.opt.keywordprg = ":Search"
 vim.opt.linebreak = true
 vim.opt.pumblend = 10

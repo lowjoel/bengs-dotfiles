@@ -2,10 +2,3 @@ frame = "buttonless"
 mouse-cursor-icon = "i-beam"
 srgb = true
 title-hidden = true
-
-[font]
-normal = ["MonoLisaVariable Nerd Font"]
-size = 17
-
-[font.features]
-"MonoLisaVariable Nerd Font" = ["+ss02"]
