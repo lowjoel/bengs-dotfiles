@@ -231,11 +231,18 @@ return {
     keys = {
       {
         "<leader>gf",
+        function()
+          Snacks.lazygit.log_file()
+        end,
+        desc = "Lazygit (Current File)",
+      },
+      {
+        "<leader>gF",
         delta_diffview_git_picker("bcommits"),
         desc = "Git Current File History",
       },
       {
-        "<leader>gf",
+        "<leader>gF",
         delta_diffview_git_picker("bcommits_range"),
         desc = "Git Current File History",
         mode = "x",
