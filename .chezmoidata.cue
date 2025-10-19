@@ -91,6 +91,7 @@ aliases: {
 	uc:  "qmk userspace-compile"
 	ui:  "uv tool install"
 	uu:  "uv tool uninstall"
+	vn:  "NVIM_APPNAME=vscode-neovim nvim"
 	x:   "docker compose exec"
 
 	for suffix, awsProfile in {
