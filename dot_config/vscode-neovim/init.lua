@@ -503,13 +503,10 @@ require("lazy").setup({
     event = "VeryLazy",
   },
   {
-    "svban/YankAssassin.vim",
-    event = "VeryLazy",
-  },
-  {
     "gbprod/yanky.nvim",
     dependencies = "kkharji/sqlite.lua",
     keys = {
+      { "y", "<Plug>(YankyYank)", mode = { "n", "x" } },
       { "p", "<Plug>(YankyPutAfter)", mode = { "n", "x" } },
       { "P", "<Plug>(YankyPutBefore)", mode = { "n", "x" } },
       { "gp", "<Plug>(YankyGPutAfter)", mode = { "n", "x" } },
@@ -528,6 +525,9 @@ require("lazy").setup({
       { "=P", "<Plug>(YankyPutBeforeFilter)" },
     },
     opts = {
+      highlight = {
+        timer = 150,
+      },
       ring = {
         storage = "sqlite",
       },

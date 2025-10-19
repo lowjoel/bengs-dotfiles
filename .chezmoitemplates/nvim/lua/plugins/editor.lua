@@ -381,14 +381,7 @@ return {
     },
   },
   {
-    "svban/YankAssassin.vim",
-    event = "LazyFile",
-  },
-  {
     "gbprod/yanky.nvim",
-    keys = {
-      { "y", false, mode = { "n", "x" } },
-    },
     opts = {
       system_clipboard = {
         sync_with_ring = false,
