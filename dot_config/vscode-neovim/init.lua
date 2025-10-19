@@ -579,7 +579,6 @@ vim.keymap.set("n", "dd", function()
 end, { expr = true })
 
 for key, action in pairs({
-  ["<C-r>"] = "redo",
   ["<leader>,"] = "workbench.action.showAllEditors",
   ["<leader>-"] = "workbench.action.splitEditorDown",
   ["<leader>/"] = "television.ToggleTextFinder",
@@ -596,7 +595,6 @@ for key, action in pairs({
   ["<S-h>"] = "workbench.action.previousEditor",
   ["<S-l>"] = "workbench.action.nextEditor",
   gr = "editor.action.goToReferences",
-  u = "undo",
 }) do
   vim.keymap.set("n", key, function()
     require("vscode").action(action)
