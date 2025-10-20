@@ -101,7 +101,7 @@ end
 for key, bundle_id_and_args in pairs({
   -- [","] = "",
   -- ["."] = "unwrap-clipboard",
-  -- ["/"] = "",
+  -- ["/"] = "Fantastical mini window",
   c = "io.coressh.tunnel-direct",
   d = "com.hnc.Discord",
   e = "com.endel.endel",
