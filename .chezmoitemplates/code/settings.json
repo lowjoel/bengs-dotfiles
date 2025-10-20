@@ -45,7 +45,7 @@
     "thebengeu"
   ],
   "docker.extension.enableComposeLanguageServer": false,
-  "editor.accessibilitySupport": "off",
+  "editor.accessibilitySupport": "on",
   "editor.codeActionsOnSave": {
     "source.addMissingImports": "explicit",
     "source.fixAll": "explicit",
