@@ -103,8 +103,9 @@ const searchPullRequests = async (filters: string) => {
 const main = async () => {
   const [authorPRs, backendPRs, v3PRs, userPRs] = await Promise.all(
     [
-      'author:cioban author:darora author:delgado3d author:doublethink author:dragarcia author:kangmingtay',
-      'team-review-requested:supabase/backend',
+      'author:cioban author:darora author:delgado3d author:dragarcia author:ewhal author:kangmingtay',
+      'team-review-requested:supabase/infra',
+      'team-review-requested:supabase/infra-compute',
       'team-review-requested:supabase/infra-v3',
       'user-review-requested:@me',
     ].map(searchPullRequests)
