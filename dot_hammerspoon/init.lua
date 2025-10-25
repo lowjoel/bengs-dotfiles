@@ -12,35 +12,8 @@ hs.application.enableSpotlightForNameSearches(true)
 --   print(focusedWindow:application():name())
 -- end)
 
-local bundle_ids = {
-  ["com.1password.1password"] = true,
-}
-local switcher_window_filter = hs.window.filter.new(function(window)
-  local app = window:application()
-  local allow = app
-    and not bundle_ids[app:bundleID()]
-    and window:subrole() == "AXStandardWindow"
-    and window:frame().area > 30
-
-  -- if allow then
-  --   print(
-  --     app:name(),
-  --     app:bundleID(),
-  --     window:frame().area,
-  --     window:role(),
-  --     window:size(),
-  --     window:subrole(),
-  --     window:title()
-  --   )
-  -- end
-
-  return allow
-end)
-
 local function setup_app_hotkey(bundle_id_and_args, key, modifiers)
   local bundle_id = bundle_id_and_args.bundle_id or bundle_id_and_args
-
-  bundle_ids[bundle_id] = true
 
   hs.hotkey.bind(modifiers, key, function()
     local app = hs.application(bundle_id)
@@ -293,19 +266,6 @@ hs.hotkey.bind({ "ctrl", "shift", "cmd" }, "n", function()
     hs.eventtap.keyStroke({ "cmd", "shift" }, "k")
     hs.application(bundle_id):setFrontmost(true)
   end, true)
-end)
-
-hs.window.animationDuration = 0
-hs.window.switcher.ui.showSelectedTitle = false
-hs.window.switcher.ui.showTitles = false
-
-local switcher = hs.window.switcher.new(switcher_window_filter)
-
-hs.hotkey.bind("alt", "tab", function()
-  switcher:next()
-end)
-hs.hotkey.bind("alt-shift", "tab", function()
-  switcher:previous()
 end)
 
 hs.keycodes.inputSourceChanged(hs.reload)
