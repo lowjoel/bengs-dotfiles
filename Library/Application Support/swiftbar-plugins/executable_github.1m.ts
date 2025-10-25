@@ -101,11 +101,12 @@ const searchPullRequests = async (filters: string) => {
 }
 
 const main = async () => {
-  const [authorPRs, backendPRs, v3PRs, userPRs] = await Promise.all(
+  const [authorPRs, teamPRs, v3PRs, userPRs] = await Promise.all(
     [
-      'author:cioban author:darora author:delgado3d author:dragarcia author:ewhal author:kangmingtay',
-      'team-review-requested:supabase/infra',
-      'team-review-requested:supabase/infra-compute',
+      ['cioban', 'darora', 'delgado3d', 'dragarcia', 'ewhal', 'kangmingtay']
+        .map((author) => `author:${author}`)
+        .join(' '),
+      'team-review-requested:supabase/infra team-review-requested:supabase/infra-compute',
       'team-review-requested:supabase/infra-v3',
       'user-review-requested:@me',
     ].map(searchPullRequests)
@@ -113,7 +114,7 @@ const main = async () => {
 
   const relevantPRs = _([
     authorPRs,
-    backendPRs.filter(
+    teamPRs.filter(
       ({
         node: {
           files: { edges: fileEdges },
