@@ -103,7 +103,7 @@ const searchPullRequests = async (filters: string) => {
 const main = async () => {
   const [authorPRs, teamPRs, v3PRs, userPRs] = await Promise.all(
     [
-      ['cioban', 'darora', 'delgado3d', 'dragarcia', 'ewhal', 'kangmingtay']
+      ['darora', 'delgado3d', 'dragarcia', 'ewhal', 'kangmingtay']
         .map((author) => `author:${author}`)
         .join(' '),
       'team-review-requested:supabase/infra team-review-requested:supabase/infra-compute',

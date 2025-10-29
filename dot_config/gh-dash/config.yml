@@ -1,19 +1,16 @@
 prSections:
-  - title: v3 Label
-    filters: >-
-      is:open
-      label:infra-v3
   - title: v3 Team
     filters: >-
       is:open
-      author:cioban
       author:darora
       author:delgado3d
       author:dragarcia
+      author:ewhal
       author:kangmingtay
-      author:tgallacher
-  # - title: Backend Review Requested
-  #   filters: -author:@me is:open team-review-requested:supabase/backend
+  - title: v3 Review Requested
+    filters: -author:@me is:open team-review-requested:supabase/infra-v3
+  - title: Infra Review Requested
+    filters: -author:@me is:open team-review-requested:supabase/infra team-review-requested:supabase/infra-compute
   - title: Open
     filters: is:open author:@me user:supabase
   - title: Involved
