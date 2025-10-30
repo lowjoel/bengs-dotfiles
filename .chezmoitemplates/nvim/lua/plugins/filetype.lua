@@ -4,8 +4,7 @@ return {
     ft = "yaml.ansible",
   },
   {
-    "xvzc/chezmoi.nvim",
-    enabled = false,
+    "alker0/chezmoi.vim",
   },
   {
     "OXY2DEV/helpview.nvim",
