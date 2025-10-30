@@ -28,11 +28,11 @@ local autosave_and_restore = function(path, fallback_to_cd)
   local AutoSession = require("auto-session")
   local Config = require("auto-session.config")
 
-  AutoSession.AutoSaveSession()
+  AutoSession.auto_save_session()
   util.set_virtual_lines(false)
 
   local session_restored =
-    AutoSession.RestoreSession(path, { show_message = false })
+    AutoSession.restore_session(path, { show_message = false })
 
   if not session_restored and fallback_to_cd then
     Config.auto_save = false
@@ -79,7 +79,7 @@ return {
         end,
         desc = "Alternate Session",
       },
-      { "<leader>qo", "<cmd>SessionSearch<cr>", desc = "Sessions" },
+      { "<leader>qo", "<cmd>AutoSession search<cr>", desc = "Sessions" },
       unpack(vim
         .iter({
           a = "~/supabase/supabase-admin-api",
@@ -123,6 +123,7 @@ return {
         "~/repos/*",
         "~/sb",
         "~/supabase/*",
+        "~/supabase/infrastructure.worktrees/*",
         "~/thebengeu/*",
       },
       auto_restore_last_session = auto_restore_last_session,
