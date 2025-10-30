@@ -18,6 +18,7 @@ uv tool install csv2md
 uv tool install git-revise
 uv tool install gitlint-core
 uv tool install keymap-drawer
+uv tool install marker-pdf
 uv tool install neovim-remote
 uv tool install sqlfluff
 uv tool install tox
