@@ -1,5 +1,7 @@
 {
-  "alwaysThinkingEnabled": false,
+  "env": {
+    "DISABLE_AUTOUPDATER": 1
+  },
   "includeCoAuthoredBy": false,
   "permissions": {
     "allow": [
@@ -20,8 +22,9 @@
     ]
   },
   "statusLine": {
+    "type": "command",
     "command": "ccstatusline",
-    "padding": 0,
-    "type": "command"
-  }
+    "padding": 0
+  },
+  "alwaysThinkingEnabled": false
 }
