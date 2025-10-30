@@ -8,6 +8,7 @@
   "[shellscript]": {
     "editor.defaultFormatter": "mads-hartmann.bash-ide-vscode"
   },
+  "accessibility.signalOptions.volume": 0,
   "bashIde.shfmt.path": "shellharden-shellcheck-shfmt",
   "catppuccin.customUIColors": {
     "all": {
