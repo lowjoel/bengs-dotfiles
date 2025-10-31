@@ -121,9 +121,11 @@ cask "alt-tab"
 cask "appcleaner"
 cask "aptakube"
 cask "aqua-voice"
+cask "badgeify"
 cask "balenaetcher"
 cask "betterdisplay"
 cask "bettertouchtool"
+cask "bloom"
 cask "chatgpt"
 cask "choosy"
 cask "claude"
@@ -151,6 +153,7 @@ cask "google-chrome"
 cask "grammarly-desktop"
 cask "granola"
 cask "hammerspoon"
+cask "homerow"
 cask "input-source-pro"
 cask "intellij-idea"
 cask "karabiner-elements"
@@ -194,7 +197,6 @@ cask "steermouse"
 cask "superhuman"
 cask "superwhisper"
 cask "swiftbar"
-cask "tailscale-app"
 cask "telegram"
 cask "telegram-desktop"
 cask "todoist-app"
@@ -208,6 +210,7 @@ cask "wezterm@nightly"
 cask "whatpulse"
 cask "whatpulse_chmodbpf"
 cask "whatsapp"
+cask "windows-app"
 cask "zed"
 cask "zoom"
 mas "1Password for Safari", id: 1569813296
@@ -231,7 +234,6 @@ mas "Save to Raindrop.io", id: 1549370672
 mas "Spotica Menu", id: 570549457
 mas "Surfingkeys", id: 1609752330
 mas "Timery", id: 1425368544
-mas "Windows App", id: 1295203466
 mas "WireGuard", id: 1451685025
 mas "Xcode", id: 497799835
 vscode "alexpasmantier.television"
