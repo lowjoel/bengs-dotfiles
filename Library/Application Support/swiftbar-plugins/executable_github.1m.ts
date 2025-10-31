@@ -106,7 +106,7 @@ const main = async () => {
       ['darora', 'delgado3d', 'dragarcia', 'ewhal', 'kangmingtay']
         .map((author) => `author:${author}`)
         .join(' '),
-      'team-review-requested:supabase/infra team-review-requested:supabase/infra-compute',
+      'team-review-requested:supabase/backend team-review-requested:supabase/infra team-review-requested:supabase/infra-compute',
       'team-review-requested:supabase/infra-v3',
       'user-review-requested:@me',
     ].map(searchPullRequests)

@@ -10,7 +10,7 @@ prSections:
   - title: v3 Review Requested
     filters: -author:@me is:open team-review-requested:supabase/infra-v3
   - title: Infra Review Requested
-    filters: -author:@me is:open team-review-requested:supabase/infra team-review-requested:supabase/infra-compute
+    filters: -author:@me is:open team-review-requested:supabase/backend team-review-requested:supabase/infra team-review-requested:supabase/infra-compute
   - title: Open
     filters: is:open author:@me user:supabase
   - title: Involved
