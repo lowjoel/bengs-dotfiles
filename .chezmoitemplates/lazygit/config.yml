@@ -8,8 +8,9 @@ git:
     - main
     - master
   overrideGpg: true
-  paging:
-    pager: delta --dark --hyperlinks-file-link-format lazygit-edit://{path}:{line} --paging never $([ "${COLUMNS}" -gt 130 ] && echo --side-by-side)
+  pagers:
+    - pager: delta --dark --hyperlinks-file-link-format lazygit-edit://{path}:{line} --paging never $([ "${COLUMNS}" -gt 130 ] && echo --side-by-side)
+    - externalDiffCommand: difft --color always
   parseEmoji: true
 gui:
   authorColors:
