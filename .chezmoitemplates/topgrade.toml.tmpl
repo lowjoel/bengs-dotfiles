@@ -2,6 +2,7 @@
 supabase = "git -C $HOME/supabase all pull --quiet"
 tv = "tv update-channels --force"
 uv = "uv tool upgrade --all"
+vscode-neovim = "NVIM_APPNAME=vscode-neovim nvim --headless '+Lazy! sync' +qa"
 {{- if ne .chezmoi.os "linux"}}
 cursor = "cursor --update-extensions"
 {{- end}}
