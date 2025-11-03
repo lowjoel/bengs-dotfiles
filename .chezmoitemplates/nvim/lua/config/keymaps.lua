@@ -29,14 +29,14 @@ end, { desc = "New branch" })
 
 vim.keymap.set(
   "n",
-  "<leader>gP",
+  "<leader>gU",
   util.async_run_git({ "push" }),
   { desc = "Push" }
 )
 
 vim.keymap.set(
   "n",
-  "<leader>gp",
+  "<leader>gu",
   util.async_run_git({ "pull" }),
   { desc = "Pull" }
 )
