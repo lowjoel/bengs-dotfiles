@@ -5,7 +5,6 @@ $wingetPackageIds = @(
   'AutoHotkey.AutoHotkey'
   'Armin2208.WindowsAutoNightMode'
   'Amazon.AWSCLI'
-  'Amazon.Chime'
   'Anthropic.Claude'
   'Anysphere.Cursor'
   'dandavison.delta'
