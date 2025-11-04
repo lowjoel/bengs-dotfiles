@@ -1,13 +1,16 @@
 [commands]
-supabase = "git -C $HOME/supabase all pull --quiet"
-tv = "tv update-channels --force"
-uv = "uv tool upgrade --all"
-vscode-neovim = "NVIM_APPNAME=vscode-neovim nvim --headless '+Lazy! sync' +qa"
 {{- if ne .chezmoi.os "linux"}}
 cursor = "cursor --update-extensions"
 {{- end}}
 {{- if ne .chezmoi.os "windows"}}
 steampipe = "steampipe plugin update --all"
+supabase = "git -C $HOME/supabase all pull --quiet"
+{{- end}}
+tv = "tv update-channels --force"
+uv = "uv tool upgrade --all"
+vscode-neovim = "NVIM_APPNAME=vscode-neovim nvim --headless '+Lazy! sync' +qa"
+{{- if eq .chezmoi.os "darwin"}}
+wezterm = "brew upgrade wezterm@nightly"
 {{- end}}
 [misc]
 assume_yes = true
