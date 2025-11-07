@@ -64,6 +64,8 @@
 	diffFilter = delta --color-only
 [log]
   date = human-local
+[mailmap]
+  file = ~/.config/git/mailmap
 [merge]
 	conflictstyle = zdiff3
 [pull]
