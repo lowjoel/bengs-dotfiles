@@ -70,7 +70,7 @@ local delta_diffview_git_picker = function(picker)
           return {
             "git",
             "show",
-            "--pretty=%Cgreen%ad%Creset %aN%n%n%B",
+            "--pretty=%Cgreen%ad %Cblue%aN%Creset%n%n%B",
             entry.value,
             unpack(is_bcommits and { "--", entry.current_file } or {}),
           }
