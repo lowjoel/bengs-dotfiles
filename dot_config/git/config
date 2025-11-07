@@ -4,7 +4,7 @@
 	default-branch = !git rev-parse --abbrev-ref origin/HEAD | cut -c 8-
 	delete-remote-branches-except = "!git branch --remotes | grep origin/ | grep -E -v \"(HEAD|develop|main|master|$(echo $@ | tr ' ' '|'))$\" | cut -d / -f 2- | xargs git push origin --delete #"
 	grep-all = !git rev-list --all | xargs git grep
-	lg = log --pretty='%Cgreen%ad%Creset %s'
+	lg = log --no-merges --pretty='%<(16)%Cgreen%ad %<(20)%Cblue%aN%Creset %s' --topo-order
 	log-markdown = log --pretty='- **%s**%n  %b'
 	lmr = !git log-markdown --reverse "$(git default-branch).."
 	pf = push --force-if-includes --force-with-lease
