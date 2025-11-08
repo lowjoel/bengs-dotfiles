@@ -14,25 +14,28 @@ git:
   parseEmoji: true
 gui:
   authorColors:
-    Angelico: magenta
+    Andres Suarez: cyan
+    Angelico: yellow
+    Artyom Borissov: cyan
     Beng Eu: red
-    Crispy1975: cyan
-    Crispy: cyan
-    Div Arora: magenta
+    Brent Newson: cyan
+    Darren Cunningham: cyan
+    dependabot[bot]: black
+    Div Arora: yellow
+    Divit Dsouza: yellow
+    Gjorgji Jankovski: cyan
     Hieu: blue
     Jose Ledesma: cyan
     Kamil Ogórek: blue
+    Kang Ming: yellow
     Kevin Grüneberg: blue
+    Luca Forstner: blue
+    patchback[bot]: black
+    Paul Caselton: cyan
     Paul Cioanca: cyan
-    Pham Hieu: blue
-    Tom Gallacher: magenta
-    angelico: magenta
-    delgado3d: cyan
-    dependabot[bot]: black
-    divit: cyan
-    jose-ledesma: cyan
-    phamhieu: blue
     renovate[bot]: black
+    Tom Ashley: cyan
+    Tom Gallacher: cyan
   branchColorPatterns:
     ^beng/: red
   commitAuthorLongLength: 2
