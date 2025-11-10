@@ -184,7 +184,7 @@ vim.api.nvim_create_autocmd("FocusGained", {
   callback = set_background,
 })
 
-vim.api.nvim_create_autocmd("FocusLost", {
+vim.api.nvim_create_autocmd({ "FocusLost", "VimLeave" }, {
   callback = function()
     util.wezterm_set_user_var("BACKGROUND", "")
   end,
