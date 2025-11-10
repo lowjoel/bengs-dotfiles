@@ -8,7 +8,6 @@ set --global fish_vi_force_cursor 1
 set --global fzf_diff_highlighter delta --paging never
 set --global fzf_directory_opts --preview '_fzf_preview_file_custom {}'
 set --global fzf_git_log_format '%C(bold blue)%h%Creset %s'
-set --global sponge_purge_only_on_exit true
 
 if test -z "$WEZTERM_CONFIG_DIR" -a -n "$WEZTERM_UNIX_SOCKET"
     set --export SSH_CONNECTION '127.0.0.1 22 127.0.0.1 22'
