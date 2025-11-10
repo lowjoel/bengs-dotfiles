@@ -19,7 +19,6 @@ local color_schemes = {
   "Night Owl (Gogh)",
   "Nightfly (Gogh)",
   "Nord (Gogh)",
-  "One Dark (Gogh)",
   "Oxocarbon Dark (Gogh)",
   "Rosé Pine (Gogh)",
   "Rosé Pine Moon (Gogh)",
