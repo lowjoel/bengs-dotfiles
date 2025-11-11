@@ -4,6 +4,9 @@ experimental = true
 idiomatic_version_file_enable_tools = ["node"]
 trusted_config_paths = ['~/supabase']
 
+[hooks]
+postinstall = "corepack disable"
+
 [tools]
 node = "24"
 pnpm = "latest"
