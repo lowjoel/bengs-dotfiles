@@ -61,6 +61,7 @@
           "task_name": "lazygit"
         }
       ],
+      "space g M": "git::Blame",
       "space q q": "zed::Quit",
       "space shift-y": ["workspace::SendKeystrokes", "\" + shift-y"],
       "space space": [

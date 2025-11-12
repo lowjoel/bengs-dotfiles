@@ -588,6 +588,7 @@ for key, action in pairs({
   ["<leader>e"] = "workbench.action.toggleSidebarVisibility",
   ["<leader>ff"] = "workbench.action.quickOpen",
   ["<leader>fr"] = "workbench.action.showAllEditorsByMostRecentlyUsed",
+  ["<leader>gM"] = "gitlens.toggleFileBlame",
   ["<leader>gw"] = "gitlens.gitCommands.switch",
   ["<leader>qq"] = "workbench.action.quit",
   ["<leader>wd"] = "workbench.action.closeEditorsInGroup",
