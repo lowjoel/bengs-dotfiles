@@ -1,4 +1,4 @@
 supabase:
-  cmd: ghorg clone --no-clean --prune --skip-archived supabase
+  cmd: ghorg clone --no-clean --prune --skip-archived --skip-forks supabase
 thebengeu:
   cmd: ghorg clone --clone-type user --no-clean --prune --skip-archived thebengeu
