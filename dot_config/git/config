@@ -93,3 +93,7 @@
 	email = beng@bengeu.com
 	name = Beng Eu
 	signingkey = ~/.ssh/id_ed25519.pub
+[includeIf "hasconfig:remote.*.url:git@github.com:supabase/*"]
+	path = ~/.config/git/supabase.gitconfig
+[includeIf "hasconfig:remote.*.url:https://github.com/supabase/*"]
+	path = ~/.config/git/supabase.gitconfig
