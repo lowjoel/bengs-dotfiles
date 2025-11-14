@@ -11,6 +11,9 @@ status is-interactive || exit
 {{- if lookPath "atuin" }}
 {{output "atuin" "init" "fish"}}
 {{end -}}
+{{- if lookPath "mise" }}
+mise activate fish | source
+{{end -}}
 {{- if lookPath "starship" }}
 {{output "fish" "-c" "starship init fish --print-full-init"}}
 {{end -}}

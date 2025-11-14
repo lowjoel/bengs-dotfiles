@@ -128,5 +128,3 @@ function lg
         rm -f $LAZYGIT_NEW_DIR_FILE >/dev/null
     end
 end
-
-mise activate fish | source
