@@ -17,10 +17,6 @@ alias assume 'source /opt/homebrew/bin/assume.fish'
 {{output "/home/linuxbrew/.linuxbrew/bin/brew" "shellenv" "fish"}}
 {{end}}
 
-{{- range $path := .paths}}
-fish_add_path --global {{$path}}
-{{- end}}
-
 status is-interactive || exit
 
 set --global fzf_fd_opts --follow --hidden{{if eq .chezmoi.os "windows"}} --path-separator //{{end}}

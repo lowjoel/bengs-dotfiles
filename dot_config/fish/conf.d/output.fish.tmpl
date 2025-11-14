@@ -1,11 +1,18 @@
+{{- range $path := .paths}}
+fish_add_path --global {{$path}}
+{{- end}}
+
+{{- if lookPath "luarocks" }}
+fish_add_path --global '{{output "luarocks" "path" "--lr-bin" }}'
+{{end -}}
+
+status is-interactive || exit
+
 {{- if lookPath "atuin" }}
 {{output "atuin" "init" "fish"}}
 {{end -}}
 {{- if lookPath "starship" }}
 {{output "fish" "-c" "starship init fish --print-full-init"}}
-{{end -}}
-{{- if lookPath "luarocks" }}
-fish_add_path --global '{{output "luarocks" "path" "--lr-bin" }}'
 {{end -}}
 {{- if lookPath "switcher" }}
 {{output "switcher" "init" "fish" | replace "\\rm" "command rm"}}
