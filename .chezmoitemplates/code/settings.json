@@ -10,6 +10,7 @@
   },
   "accessibility.signalOptions.volume": 0,
   "bashIde.shfmt.path": "shellharden-shellcheck-shfmt",
+  "biome.requireConfiguration": true,
   "catppuccin.customUIColors": {
     "all": {
       "editorIndentGuide.activeBackground1": "red",
