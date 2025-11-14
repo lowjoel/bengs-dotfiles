@@ -32,8 +32,6 @@ scoop/
 .config/fish/completions/{chezmoi,just,pulumi,rg}.fish
 {{ else }}
 .chezmoiscripts/darwin/*
-.config/fish/completions/nix.fish
-.config/fish/conf.d/nix-daemon.fish
 .config/karabiner.edn
 .config/kitty/
 .hammerspoon/
@@ -48,6 +46,7 @@ Library/
 {{ else }}
 .ansible.cfg
 .chezmoiscripts/linux/*
+.config/fish/conf.d/nix-daemon.fish
 .gnupg/
 .password-store/
 {{ end }}
