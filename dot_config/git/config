@@ -8,7 +8,6 @@
 	log-markdown = log --pretty='- **%s**%n  %b'
 	lmr = !git log-markdown --reverse "$(git default-branch).."
 	pf = push --force-if-includes --force-with-lease
-  poi = !gh poi
 	pu = !git pull upstream $(git branch --show-current)
 	rau = !~/.config/git/template/hooks/add-upstream-auto-detected-url.sh
 	rebase-default = !git fetch origin && git rebase origin/$(git default-branch)
