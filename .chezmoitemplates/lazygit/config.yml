@@ -15,7 +15,7 @@ git:
 gui:
   authorColors:
     Andres Suarez: cyan
-    Angelico: yellow
+    Angelico de los Reyes: yellow
     Artyom Borissov: cyan
     Beng Eu: red
     Brent Newson: cyan
@@ -24,10 +24,10 @@ gui:
     Div Arora: yellow
     Divit Dsouza: yellow
     Gjorgji Jankovski: cyan
-    Hieu: blue
+    Hieu Pham: blue
     Jose Ledesma: cyan
     Kamil Ogórek: blue
-    Kang Ming: yellow
+    Kang Ming Tay: yellow
     Kevin Grüneberg: blue
     Luca Forstner: blue
     patchback[bot]: black
