@@ -58,6 +58,7 @@ local fonts = {
     style = "Normal",
     weight = "Medium",
   },
+  { family = "Codelia Ligatures" },
   { family = "Comic Code Ligatures" },
   { family = "MonoLisa Variable" },
   { family = "PragmataPro Mono Liga" },
@@ -66,6 +67,9 @@ local font_rules = {
   {
     font_size = 19,
     style = "Oblique",
+  },
+  {
+    font_size = 18,
   },
   {
     font_size = 19,
