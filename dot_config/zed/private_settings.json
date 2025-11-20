@@ -154,9 +154,12 @@
     "button": false,
     "entry_spacing": "standard"
   },
-  "relative_line_numbers": true,
+  "relative_line_numbers": "enabled",
   "scroll_beyond_last_line": "vertical_scroll_margin",
   "soft_wrap": "editor_width",
+  "sticky_scroll": {
+    "enabled": true
+  },
   "tab_bar": {
     "show_nav_history_buttons": false,
     "show_tab_bar_buttons": false
