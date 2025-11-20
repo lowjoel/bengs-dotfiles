@@ -39,7 +39,7 @@ end
 for key, bundle_id_and_args in pairs({
   ["'"] = "ai.perplexity.mac",
   -- [","] = "Rectangle Pro Layout 0",
-  ["."] = "com.apple.finder",
+  ["."] = "com.asiafu.Bloom",
   ["/"] = "com.flexibits.fantastical2.mac",
   a = "com.aptakube.Aptakube",
   b = "md.obsidian",
