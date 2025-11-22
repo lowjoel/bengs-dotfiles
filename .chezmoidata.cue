@@ -230,7 +230,7 @@ aliases: {
 		"g\(gitAlias)": "git \(command)"
 	}
 	for prefix, directory in _gitAliasDirectories {
-		"\(prefix)lg": "lg --path \(directory)"
+		"\(prefix)lg": "lazygit --path \(directory)"
 	}
 	for prefix, directory in _nvimAliasDirectories {
 		"\(prefix)n": "nvim --cmd 'cd \(strings.Replace(directory, "$HOME", "~", -1))'"
