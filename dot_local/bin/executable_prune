@@ -6,6 +6,12 @@ docker system prune --all --force --volumes
 brew cleanup
 go clean -modcache
 pnpm store prune --force
-rm -rf ~/.cache/uv ~/.npm ~/.rustup
+rm -rf \
+  ~/.cache/uv \
+  ~/.local/share/mise/downloads \
+  ~/.local/state/nvim \
+  ~/.npm \
+  ~/.rustup \
+  ~/Library/Containers/com.apple.wallpaper.agent/Data/Library/Caches/com.apple.wallpaper.caches
 rustup default stable
 duf /
