@@ -1,6 +1,5 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
-command_timeout = 4000
 palette = "catppuccin_mocha"
 
 [aws]
@@ -9,8 +8,6 @@ symbol = '☁️ '
 [aws.profile_aliases]
 supabase = 'prod'
 supabase-dev = 'dev'
-supabase-dev-beng = 'beng'
-supabase-prototype = 'prototype'
 
 [bun]
 disabled = true
