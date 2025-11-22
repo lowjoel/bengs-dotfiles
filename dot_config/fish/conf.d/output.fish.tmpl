@@ -16,7 +16,7 @@ status is-interactive || exit
 {{output "atuin" "init" "fish"}}
 {{end -}}
 {{- if lookPath "mise" }}
-mise activate fish | source
+{{output "mise" "activate" "fish"}}
 {{end -}}
 {{- if lookPath "switcher" }}
 {{output "switcher" "init" "fish" | replace "\\rm" "command rm"}}
