@@ -1,6 +1,11 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
+format = """
+$directory\
+$line_break\
+$character"""
 palette = "catppuccin_mocha"
+right_format = "$all"
 
 [aws]
 format = '[$symbol($profile )(\($region\) )]($style)'
@@ -69,6 +74,9 @@ format = '[$symbol$context]($style) '
 [[kubernetes.contexts]]
 context_pattern = ".*@(.*)-eksCluster-.*"
 context_alias = "$1"
+
+[line_break]
+disabled = false
 
 [lua]
 disabled = true
