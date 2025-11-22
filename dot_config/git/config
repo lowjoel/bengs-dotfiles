@@ -1,5 +1,5 @@
 [alias]
-	all = "!find . -maxdepth 2 -name .git -type d | sed -e 's|^\\./||' -e 's|/\\.git$||' | sort | parallel --jobs 100 --keep-order --tag git -C {} $@; pkill -f fsmonitor--daemon #"
+	all = "!find . -maxdepth 2 -name .git -type d | sed -e 's|^\\./||' -e 's|/\\.git$||' | sort | parallel --jobs 100 --keep-order --tag git -C {} $@ #"
 	current-branch-if-not-default = ![ "$(git branch --show-current)" != "$(git default-branch)" ] && echo "$(git branch --show-current)"
 	default-branch = !git rev-parse --abbrev-ref origin/HEAD | cut -c 8-
 	delete-remote-branches-except = "!git branch --remotes | grep origin/ | grep -E -v \"(HEAD|develop|main|master|$(echo $@ | tr ' ' '|'))$\" | cut -d / -f 2- | xargs git push origin --delete #"
