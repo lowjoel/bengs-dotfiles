@@ -6,6 +6,7 @@ set --export {{$environmentVariable}} "{{$value}}"
 set --export CLOUDFLARE_API_TOKEN {{ (joinPath .chezmoi.sourceDir ".secrets.ejson" | ejsonDecrypt).cloudflare_api_token }}
 set --export HOMEBREW_GITHUB_API_TOKEN {{ (joinPath .chezmoi.sourceDir ".secrets.ejson" | ejsonDecrypt).github_token_repo }}
 {{- if eq .chezmoi.os "darwin" }}
+set --export MISE_FISH_AUTO_ACTIVATE 0
 {{if eq .chezmoi.arch "arm64" }}
 {{output "/opt/homebrew/bin/brew" "shellenv" "fish"}}
 {{else}}
