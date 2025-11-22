@@ -1,0 +1,6 @@
+{{- if lookPath "switcher" }}
+{{output "switcher" "init" "fish" | replace "\\rm" "command rm"}}
+function s --wraps switcher
+    kubeswitch $argv
+end
+{{end -}}

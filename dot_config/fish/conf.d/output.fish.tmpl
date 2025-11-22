@@ -18,12 +18,6 @@ status is-interactive || exit
 {{- if lookPath "mise" }}
 {{output "mise" "activate" "fish"}}
 {{end -}}
-{{- if lookPath "switcher" }}
-{{output "switcher" "init" "fish" | replace "\\rm" "command rm"}}
-function s --wraps switcher
-    kubeswitch $argv
-end
-{{end -}}
 {{- if lookPath "zoxide" }}
 {{output "zoxide" "init" "--cmd" "cd" "fish"}}
 {{end -}}

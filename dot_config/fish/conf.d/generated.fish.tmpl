@@ -45,20 +45,3 @@ abbr --add nz --set-cursor 'nvim $(zoxide query --interactive %)'
 abbr --add pnp --set-cursor "tac % | pino-pretty --colorize --translateTime 'yyyy-mm-dd HH:MM:ss' | less"
 abbr --add psp --set-cursor parallel {} search % ::: choco scoop winget
 abbr --add sss --function __select_supabase_stack --position anywhere
-
-function br --wraps=broot
-    set -l cmd_file (mktemp)
-    if broot --outcmd $cmd_file $argv
-        read --local --null cmd <$cmd_file
-        rm -f $cmd_file
-        {{- if eq .chezmoi.os "windows" }}
-        eval (echo $cmd | sed -E 's/cd "?([^"]+)"?/builtin cd (cygpath "\1")/')
-        {{- else }}
-        eval $cmd
-        {{- end }}
-    else
-        set -l code $status
-        rm -f $cmd_file
-        return $code
-    end
-end

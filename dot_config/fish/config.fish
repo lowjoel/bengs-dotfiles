@@ -92,15 +92,6 @@ function __wezterm_user_vars_preexec --on-event fish_preexec
     __wezterm_set_user_var WEZTERM_PROG "$argv[1]"
 end
 
-function y
-    set tmp (mktemp -t "yazi-cwd.XXXXXX")
-    yazi $argv --cwd-file="$tmp"
-    if set cwd (command cat -- "$tmp"); and [ -n "$cwd" ]; and [ "$cwd" != "$PWD" ]
-        builtin cd -- "$cwd"
-    end
-    rm -f -- "$tmp"
-end
-
 # Override autopair.fish binding.
 function _fifc_fish_key_bindings --on-variable fish_key_bindings
     for mode in default insert
@@ -112,20 +103,4 @@ _fifc_fish_key_bindings
 
 function kubectl --wraps kubectl
     command kubecolor $argv
-end
-
-function lg
-    set -x LAZYGIT_NEW_DIR_FILE ~/.lazygit/newdir
-
-    lazygit $argv
-
-    if test -f $LAZYGIT_NEW_DIR_FILE
-        set new_dir (cat $LAZYGIT_NEW_DIR_FILE)
-
-        if not string match -q "$new_dir*" $PWD
-            cd $new_dir
-        end
-
-        rm -f $LAZYGIT_NEW_DIR_FILE >/dev/null
-    end
 end

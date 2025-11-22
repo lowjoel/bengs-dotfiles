@@ -1,0 +1,16 @@
+function br --wraps=broot
+    set -l cmd_file (mktemp)
+    if broot --outcmd $cmd_file $argv
+        read --local --null cmd <$cmd_file
+        rm -f $cmd_file
+        {{- if eq .chezmoi.os "windows" }}
+        eval (echo $cmd | sed -E 's/cd "?([^"]+)"?/builtin cd (cygpath "\1")/')
+        {{- else }}
+        eval $cmd
+        {{- end }}
+    else
+        set -l code $status
+        rm -f $cmd_file
+        return $code
+    end
+end
