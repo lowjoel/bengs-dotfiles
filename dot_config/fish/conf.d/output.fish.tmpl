@@ -15,9 +15,6 @@ status is-interactive || exit
 {{- if lookPath "atuin" }}
 {{output "atuin" "init" "fish"}}
 {{end -}}
-{{- if lookPath "mise" }}
-{{output "mise" "activate" "fish"}}
-{{end -}}
 {{- if lookPath "switcher" }}
 {{output "switcher" "init" "fish" | replace "\\rm" "command rm"}}
 function s --wraps switcher
@@ -29,4 +26,10 @@ end
 {{end -}}
 {{- if lookPath "vivid" }}
 set --export LS_COLORS '{{ output "vivid" "generate" "catppuccin-mocha" | trim }}'
+{{end -}}
+
+string match --quiet ~/supabase/infrastructure* $PWD || exit
+
+{{- if lookPath "mise" }}
+{{output "mise" "activate" "fish"}}
 {{end -}}
