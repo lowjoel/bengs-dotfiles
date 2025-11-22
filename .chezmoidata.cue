@@ -102,8 +102,8 @@ aliases: {
 		"ap\(suffix)": "export AWS_PROFILE=\(awsProfile);"
 	}
 
-	// hb:  "hyperfine 'bash -i -c exit'"
-	// hbn: "hyperfine 'bash --noprofile --norc -i -c exit'"
+	// hb:  "hyperfine --warmup 1 'bash -i -c exit'"
+	// hbn: "hyperfine --warmup 1 'bash --noprofile --norc -i -c exit'"
 	// tb:  "time bash -i -c exit"
 	// tbn: "time bash --noprofile --norc -i -c exit"
 
@@ -116,8 +116,8 @@ aliases: {
 	} {
 		let _shell_prefix = "\(regexp.Find("^[np]?.", shellAndFlags))"
 
-		"h\(_shell_prefix)":  "hyperfine '\(shellAndFlags) -c exit'"
-		"h\(_shell_prefix)n": "hyperfine '\(shellAndFlags) \(noConfigFlag) -c exit'"
+		"h\(_shell_prefix)":  "hyperfine --warmup 1 '\(shellAndFlags) -c exit'"
+		"h\(_shell_prefix)n": "hyperfine --warmup 1 '\(shellAndFlags) \(noConfigFlag) -c exit'"
 		"t\(_shell_prefix)":  "time \(shellAndFlags) -c exit"
 		"t\(_shell_prefix)n": "time \(shellAndFlags) -\(noConfigFlag) -c exit"
 	}
