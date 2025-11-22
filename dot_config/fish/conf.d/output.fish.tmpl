@@ -6,6 +6,10 @@ fish_add_path --global {{$path}}
 fish_add_path --global '{{output "luarocks" "path" "--lr-bin" }}'
 {{end -}}
 
+{{- if lookPath "starship" }}
+{{output "fish" "-c" "starship init fish --print-full-init"}}
+{{end -}}
+
 status is-interactive || exit
 
 {{- if lookPath "atuin" }}
@@ -13,9 +17,6 @@ status is-interactive || exit
 {{end -}}
 {{- if lookPath "mise" }}
 mise activate fish | source
-{{end -}}
-{{- if lookPath "starship" }}
-{{output "fish" "-c" "starship init fish --print-full-init"}}
 {{end -}}
 {{- if lookPath "switcher" }}
 {{output "switcher" "init" "fish" | replace "\\rm" "command rm"}}
