@@ -270,7 +270,6 @@ environmentVariables: {
 		}
 		darwin: _common & {
 			AWS_VAULT_KEYCHAIN_NAME: "login"
-			THEOS:                   "~/theos"
 		}
 		linux: _common & {
 			AWS_VAULT_BACKEND: "pass"
