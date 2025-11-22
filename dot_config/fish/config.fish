@@ -1,5 +1,6 @@
 status is-interactive || exit
 
+set --global async_prompt_functions fish_right_prompt
 set --global fish_cursor_default block
 set --global fish_cursor_insert line
 set --global fish_cursor_replace_one underscore
