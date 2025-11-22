@@ -23,7 +23,6 @@
 	gpgsign = true
 	verbose = true
 [core]
-	fsmonitor = true
 	pager = delta $([ "${COLUMNS}" -gt 130 ] && echo --side-by-side)
 	untrackedCache = true
 [credential "https://gist.github.com"]
