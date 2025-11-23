@@ -23,6 +23,11 @@ return {
       opts.formatters["biome-check"] = {
         require_cwd = true,
       }
+      opts.formatters.fish_indent = {
+        condition = function(ctx)
+          return not string.find(vim.bo.filetype, "chezmoitmpl")
+        end,
+      }
       opts.formatters.sqlfluff = {
         require_cwd = false,
       }
