@@ -11,7 +11,7 @@ compinit -C
 {{output "atuin" "init" "zsh"}}
 {{end -}}
 {{- if lookPath "mise" }}
-{{output "mise" "activate" "zsh"}}
+{{output "sh" "-c" "env -i PATH=$PATH mise activate zsh"}}
 {{end -}}
 {{- if lookPath "starship" }}
 {{output "starship" "init" "zsh" "--print-full-init"}}

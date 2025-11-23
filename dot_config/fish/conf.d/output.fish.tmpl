@@ -16,7 +16,7 @@ status is-interactive || exit
 {{output "atuin" "init" "fish"}}
 {{end -}}
 {{- if lookPath "mise" }}
-{{output "mise" "activate" "fish"}}
+{{output "sh" "-c" "env -i PATH=$PATH mise activate fish"}}
 {{end -}}
 {{- if lookPath "zoxide" }}
 {{output "zoxide" "init" "--cmd" "cd" "fish"}}
