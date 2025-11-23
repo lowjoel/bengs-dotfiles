@@ -1,0 +1,7 @@
+{{- range $path := .paths}}
+fish_add_path --global {{$path}}
+{{- end}}
+
+{{- if lookPath "luarocks" }}
+fish_add_path --global '{{output "luarocks" "path" "--lr-bin" }}'
+{{end -}}

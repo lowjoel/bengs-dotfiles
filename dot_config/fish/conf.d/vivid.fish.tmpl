@@ -1,0 +1,3 @@
+{{- if lookPath "vivid" }}
+set --export LS_COLORS '{{ output "vivid" "generate" "catppuccin-mocha" | trim }}'
+{{end -}}
