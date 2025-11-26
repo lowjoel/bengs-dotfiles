@@ -27,11 +27,11 @@ require("lazy").setup({
       local augend = require("dial.augend")
 
       vim.list_extend(require("dial.config").augends.group.default, {
+        augend.constant.alias.Bool,
         augend.constant.alias.bool,
         augend.constant.new({ elements = { "&&", "||" }, word = false }),
         augend.constant.new({ elements = { "and", "or" } }),
         augend.constant.new({ elements = { "const", "let" } }),
-        augend.constant.new({ elements = { "False", "True" } }),
       })
     end,
     keys = {
