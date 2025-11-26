@@ -573,6 +573,9 @@ vim.keymap.set("n", "]<space>", function()
   vim.fn.append(vim.fn.line("."), "")
 end)
 
+vim.keymap.set("n", "<C-r>", "<cmd>silent redo<cr>")
+vim.keymap.set("n", "u", "<cmd>silent undo<cr>")
+
 -- https://nanotipsforvim.prose.sh/keeping-your-register-clean-from-dd
 vim.keymap.set("n", "dd", function()
   return vim.fn.getline(".") == "" and '"_dd' or "dd"
