@@ -641,5 +641,8 @@ vim.keymap.set("n", "<leader>gg", function()
   ]])
 end)
 
+vim.keymap.set({ "n", "x" }, "<leader>gy", function()
+  require("vscode").action("gitlens.copyRemoteFileUrlToClipboard")
+end)
 vim.keymap.set({ "n", "x" }, "<leader>y", '"+y')
 vim.keymap.set({ "n", "x" }, "<leader>Y", '"+y$')
