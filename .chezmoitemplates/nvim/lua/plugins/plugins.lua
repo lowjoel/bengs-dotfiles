@@ -13,12 +13,6 @@ local auto_restore_last_session = vim.fn.argv(0) == ""
     or cwd == homedir
   )
 local path_sep = package.config:sub(1, 1)
-local obsidian_vault_path = (
-  vim.fn.isdirectory(WSL_WINDOWS_HOMEDIR) == 1 and WSL_WINDOWS_HOMEDIR
-  or homedir
-)
-  .. path_sep
-  .. "Obsidian"
 
 local autosave_and_restore = function(path, fallback_to_cd)
   if not path then
@@ -226,10 +220,28 @@ return {
       { "<leader>so", "<cmd>ObsidianSearch<cr>", desc = "Obsidian" },
     },
     opts = {
+      daily_notes = {
+        date_format = "%Y%m%d",
+        folder = "Calendar",
+      },
+      frontmatter = {
+        enabled = false,
+      },
       workspaces = {
         {
+          name = "NotePlan",
+          path = homedir
+            .. "/Library/Mobile Documents/iCloud~co~noteplan~NotePlan/Documents",
+        },
+        {
           name = "Obsidian",
-          path = obsidian_vault_path,
+          path = (
+            vim.fn.isdirectory(WSL_WINDOWS_HOMEDIR) == 1
+              and WSL_WINDOWS_HOMEDIR
+            or homedir
+          )
+            .. path_sep
+            .. "Obsidian",
         },
       },
     },
