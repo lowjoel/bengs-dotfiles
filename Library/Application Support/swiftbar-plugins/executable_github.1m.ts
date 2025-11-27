@@ -101,20 +101,29 @@ const searchPullRequests = async (filters: string) => {
 }
 
 const main = async () => {
-  const [authorPRs, teamPRs, v3PRs, userPRs] = await Promise.all(
+  const [authorPRs, computePRs, infraPRs, userPRs] = await Promise.all(
     [
-      ['darora', 'delgado3d', 'dragarcia', 'ewhal', 'kangmingtay']
+      [
+        'darora',
+        'delgado3d',
+        'dragarcia',
+        'ewhal',
+        'jahrlin',
+        'kangmingtay',
+        'lowjoel',
+      ]
         .map((author) => `author:${author}`)
         .join(' '),
-      'team-review-requested:supabase/backend team-review-requested:supabase/infra team-review-requested:supabase/infra-compute',
-      'team-review-requested:supabase/infra-v3',
+      'team-review-requested:supabase/infra-compute team-review-requested:supabase/infra-v3',
+      'team-review-requested:supabase/backend team-review-requested:supabase/infra',
       'user-review-requested:@me',
     ].map(searchPullRequests)
   )
 
   const relevantPRs = _([
     authorPRs,
-    teamPRs.filter(
+    computePRs,
+    infraPRs.filter(
       ({
         node: {
           files: { edges: fileEdges },
@@ -123,7 +132,6 @@ const main = async () => {
       }) =>
         title.includes('hotfix') || _.sumBy(fileEdges, 'node.additions') <= 10
     ),
-    v3PRs,
     userPRs,
   ])
     .flatten()

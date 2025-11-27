@@ -1,16 +1,18 @@
 prSections:
-  - title: v3 Team
+  - title: Compute Team
     filters: >-
       is:open
       author:darora
       author:delgado3d
       author:dragarcia
       author:ewhal
+      author:jahrlin
       author:kangmingtay
-  - title: v3 Review Requested
-    filters: -author:@me is:open team-review-requested:supabase/infra-v3
+      author:lowjoel
+  - title: Compute Review Requested
+    filters: -author:@me is:open team-review-requested:supabase/infra-compute team-review-requested:supabase/infra-v3
   - title: Infra Review Requested
-    filters: -author:@me is:open team-review-requested:supabase/backend team-review-requested:supabase/infra team-review-requested:supabase/infra-compute
+    filters: -author:@me is:open team-review-requested:supabase/backend team-review-requested:supabase/infra
   - title: Open
     filters: is:open author:@me user:supabase
   - title: Involved
