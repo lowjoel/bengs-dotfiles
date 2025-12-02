@@ -1,6 +1,6 @@
 {
   "env": {
-    "DISABLE_AUTOUPDATER": 1
+    "DISABLE_AUTOUPDATER": "1"
   },
   "includeCoAuthoredBy": false,
   "permissions": {
@@ -26,5 +26,5 @@
     "command": "ccstatusline",
     "padding": 0
   },
-  "alwaysThinkingEnabled": false
+  "alwaysThinkingEnabled": true
 }
