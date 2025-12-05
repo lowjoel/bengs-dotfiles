@@ -17,14 +17,6 @@ set --export MISE_FISH_AUTO_ACTIVATE 0
 {{output "/home/linuxbrew/.linuxbrew/bin/brew" "shellenv" "fish"}}
 {{end}}
 
-{{- range $path := .paths}}
-fish_add_path --global {{$path}}
-{{- end}}
-
-{{- if lookPath "luarocks" }}
-fish_add_path --global '{{output "luarocks" "path" "--lr-bin" }}'
-{{end -}}
-
 status is-interactive || exit
 
 set --global fzf_fd_opts --follow --hidden{{if eq .chezmoi.os "windows"}} --path-separator //{{end}}
