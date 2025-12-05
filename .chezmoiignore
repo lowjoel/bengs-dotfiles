@@ -46,7 +46,7 @@ Library/
 {{ else }}
 .ansible.cfg
 .chezmoiscripts/linux/*
-.config/fish/conf.d/nix-daemon.fish
+.config/fish/conf.d/_nix-daemon.fish
 .gnupg/
 .password-store/
 {{ end }}
