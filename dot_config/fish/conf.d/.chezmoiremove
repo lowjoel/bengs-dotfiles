@@ -1,1 +1,4 @@
+generated.fish
+nix-daemon.fish
 output.fish
+path.fish
