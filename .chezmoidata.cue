@@ -54,11 +54,11 @@ aliases: {
 	lcd: "cd $(nvim-stdpath data)/lazy"
 	lh:  "\(lc) ssh -p"
 	lp:  "\(lc) psql --disable-statement-tracking -p"
-	m:   "\(_env) --chdir ~/supabase/infrastructure mise"
-	mf:  "\(m) fullstack"
-	mi:  "\(m) infra"
+	m:   "mise"
+	mf:  "mise fullstack"
+	mp:  "mise platform"
 	mps: "ssh ubuntu@$(multipass info --format json primary | jq -r '.info.primary.ipv4[0]')"
-	ms:  "\(m) studio"
+	ms:  "mise studio"
 	n:   "nvim"
 	ni:  "npm install"
 	os:  #"export COMMAND="$(op signin)"; test -n "$COMMAND" && eval $COMMAND && export OP_TIME=$(date +%s)"#
@@ -184,16 +184,14 @@ aliases: {
 
 	_gitAliasDirectories: {
 		c: "$HOME/.local/share/chezmoi"
-		i: "$HOME/supabase/infrastructure"
+		p: "$HOME/supabase/platform"
 	}
 	_nvimAliasDirectories: _gitAliasDirectories & {
-		a: "$HOME/supabase/supabase-admin-api"
 		b: "$HOME/sb"
 		e: "$HOME/supabase/data-engineering"
 		f: "$HOME/thebengeu/qmk_firmware"
 		h: "$HOME/supabase/helper-scripts"
 		k: "$HOME/thebengeu/drakon"
-		p: "$HOME/supabase/postgres"
 		u: "$HOME/thebengeu/qmk_userspace"
 		w: "$HOME/supabase/supabase"
 		z: "$HOME/thebengeu/zmk-config"
