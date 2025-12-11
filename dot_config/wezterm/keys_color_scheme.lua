@@ -9,7 +9,6 @@ local color_schemes = {
   "Everblush (Gogh)",
   "Everforest Dark Hard (Gogh)",
   "Gruvbox Dark (Gogh)",
-  "Gruvbox Material (Gogh)",
   "Jellybeans (Gogh)",
   "Kanagawa (Gogh)",
   "Kanagawa Dragon (Gogh)",
