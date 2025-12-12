@@ -133,6 +133,24 @@ return {
     },
   },
   {
+    "saghen/blink.pairs",
+    dependencies = "saghen/blink.download",
+    event = "InsertEnter",
+    opts = {
+      highlights = {
+        groups = util.rainbow_delimiters_hl,
+      },
+      mappings = {
+        disabled_filetypes = {
+          "snacks_picker_input",
+          "snacks_picker_list",
+          "TelescopePrompt",
+        },
+      },
+    },
+    version = "*",
+  },
+  {
     "zbirenbaum/copilot.lua",
     opts = function()
       require("copilot.api").status = require("copilot.status")
@@ -168,19 +186,6 @@ return {
   {
     "nvim-mini/mini.pairs",
     enabled = false,
-  },
-  {
-    "windwp/nvim-autopairs",
-    event = "InsertEnter",
-    opts = {
-      disable_filetype = {
-        "TelescopePrompt",
-        "snacks_picker_input",
-        "snacks_picker_list",
-      },
-      map_c_h = true,
-      map_c_w = true,
-    },
   },
   {
     "kevinhwang91/nvim-bqf",

@@ -137,10 +137,6 @@ return {
     },
   },
   {
-    "HiPhish/rainbow-delimiters.nvim",
-    event = "LazyFile",
-  },
-  {
     "lewis6991/satellite.nvim",
     event = "LazyFile",
     init = function()
