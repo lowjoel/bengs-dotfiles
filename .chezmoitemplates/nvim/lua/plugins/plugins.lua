@@ -135,7 +135,7 @@ return {
   {
     "saghen/blink.pairs",
     dependencies = "saghen/blink.download",
-    event = "InsertEnter",
+    event = "LazyFile",
     opts = {
       highlights = {
         groups = util.rainbow_delimiters_hl,
