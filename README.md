@@ -33,9 +33,3 @@ rm /tmp/run_onchange_init.sh
 Set-ExecutionPolicy Unrestricted
 irm https://raw.githubusercontent.com/thebengeu/dotfiles/refs/heads/master/.chezmoiscripts/windows/run_onchange_init-admin.ps1 | iex
 ```
-
-## Common
-
-```console
-fish_config theme save 'Catppuccin Mocha'
-```

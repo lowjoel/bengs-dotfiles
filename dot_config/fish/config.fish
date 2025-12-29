@@ -1,5 +1,7 @@
 status is-interactive || exit
 
+fish_config theme choose 'Catppuccin Mocha'
+
 set --global async_prompt_functions fish_right_prompt
 set --global fish_cursor_default block
 set --global fish_cursor_insert line
