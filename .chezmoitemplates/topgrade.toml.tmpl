@@ -4,7 +4,6 @@ cursor = "cursor --update-extensions"
 {{- end}}
 {{- if ne .chezmoi.os "windows"}}
 steampipe = "steampipe plugin update --all"
-supabase = "git -C $HOME/supabase all pull --quiet"
 {{- end}}
 tv = "tv update-channels --force"
 uv = "uv tool upgrade --all"
@@ -12,6 +11,13 @@ vscode-neovim = "NVIM_APPNAME=vscode-neovim nvim --headless '+Lazy! sync' +qa"
 {{- if eq .chezmoi.os "darwin"}}
 wezterm = "brew upgrade wezterm@nightly"
 {{- end}}
+[git]
+max_concurrency = 100
+repos = [
+  "~/repos/*",
+  "~/supabase/*",
+  "~/thebengeu/*",
+]
 [misc]
 assume_yes = true
 disable = [
