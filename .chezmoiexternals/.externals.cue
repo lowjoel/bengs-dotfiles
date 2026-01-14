@@ -34,9 +34,6 @@ for gitRepo in _zshGitRepos {
 "repos/git-fuzzy": #GitRepo & {
 	_gitRepo: "bigH/git-fuzzy"
 }
-"repos/neovide": #GitRepo & {
-	_gitRepo: "neovide/neovide"
-}
 
 {
 	darwin: {

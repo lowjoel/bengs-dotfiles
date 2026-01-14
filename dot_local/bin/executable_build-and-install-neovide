@@ -1,4 +1,0 @@
-#!/usr/bin/env sh
-cd ~/repos/neovide || exit
-cargo bundle --release
-cp -R target/release/bundle/osx/Neovide.app /Applications/Neovide.app
