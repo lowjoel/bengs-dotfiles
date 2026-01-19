@@ -87,7 +87,9 @@ local font_rules = {
     },
   },
 }
-local font_index = 2
+local font_index_path = wezterm.config_dir .. "/font_index"
+local font_index_file = io.open(font_index_path, "r")
+local font_index = font_index_file and font_index_file:read("n") or 2
 local font = fonts[font_index]
 local font_rule = font_rules[font_index]
 
