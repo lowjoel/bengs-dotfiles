@@ -9,6 +9,7 @@ README.md
 
 .chezmoiscripts/non-windows/*
 .config/{bat,broot,btop,fd,ghostty,glow,gup,lazygit,msmtp,neovide,nushell,nvim,sqlfluff,tealdeer,tmux}/
+.config/fish/conf.d/mise.fish
 .config/topgrade.toml
 .hushlogin
 .local/bin/{build-and-install-nvim,jn}
