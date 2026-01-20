@@ -29,6 +29,7 @@ pnpm add --global \
   ccstatusline \
   codebuff \
   codemod \
+  happy-coder \
   pino-pretty \
   pm2 \
   sort-json \
