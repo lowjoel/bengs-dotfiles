@@ -123,6 +123,7 @@ cask "1password-cli"
 cask "aerial"
 cask "alfred"
 cask "alt-tab"
+cask "antigravity"
 cask "aptakube"
 cask "aqua-voice"
 cask "badgeify"
@@ -138,6 +139,7 @@ cask "cleanclip"
 cask "cloudflare-warp"
 cask "coderabbit"
 cask "codex"
+cask "conductor"
 cask "core-tunnel"
 cask "cursor"
 cask "cursor-cli"
@@ -235,6 +237,7 @@ mas "Endel", id: 1346247457
 mas "Gapplin", id: 768053424
 mas "GhostText", id: 1552641506
 mas "GoodTask", id: 1143437985
+mas "Hyperduck", id: 6444667067
 mas "iA Writer", id: 775737590
 mas "Kindle", id: 302584613
 mas "Magic Window 4K", id: 689569987
