@@ -305,6 +305,7 @@ if strings.HasSuffix(_hostname, "-wsl") {
 }
 paths: list.Concat([{
 	darwin: [
+		"~/.antigravity/antigravity/bin",
 		"/opt/homebrew/opt/make/libexec/gnubin",
 		"/usr/local/bin",
 	]
