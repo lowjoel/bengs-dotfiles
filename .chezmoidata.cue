@@ -139,7 +139,7 @@ aliases: {
 			bu:  "brew uninstall --zap"
 			crv: "re-add ~/Library/Application\\ Support/Code"
 			cru: "re-add ~/Library/Application\\ Support/Cursor"
-			tg:  "genv --chdir ~ PIP_REQUIRE_VIRTUALENV=false topgrade --disable brew_cask --disable brew_formula; topgrade --only brew_cask --only brew_formula"
+			tg:  #"genv --chdir ~ PIP_REQUIRE_VIRTUALENV=false topgrade --disable brew_cask --disable brew_formula; brew update 2>&1 | tee /dev/tty | grep : | cut -d: -f1 | xargs brew info --json=v2 | jq -r '(.formulae + .casks)[] | "\n\(.token // .name)\n\(.desc)\n\(.homepage)"'; brew upgrade"#
 			te:  "fd . ~/.Trash --max-depth 1 --exec rm -rf"
 			wsk: "wezterm show-keys --lua"
 		}
