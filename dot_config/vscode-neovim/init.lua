@@ -460,7 +460,6 @@ require("lazy").setup({
         "hjson",
         "javascript",
         "json",
-        "jsonc",
         "just",
         "lua",
         "make",
