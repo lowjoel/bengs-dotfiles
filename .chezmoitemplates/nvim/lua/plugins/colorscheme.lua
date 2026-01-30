@@ -360,6 +360,19 @@ local specs = {
     colors_names_light = {
       "monokai-pro-light",
     },
+    opts = {
+      override = function(scheme)
+        return rainbow_delimiter_highlights({
+          scheme.base.red,
+          scheme.base.yellow,
+          scheme.base.cyan,
+          scheme.base.blue,
+          scheme.base.green,
+          scheme.base.magenta,
+          scheme.base.cyan,
+        })
+      end,
+    },
   },
   {
     "bluz71/vim-moonfly-colors",
