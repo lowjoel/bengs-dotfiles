@@ -9,6 +9,10 @@ local process_name_icons = {
   pwsh = nerdfonts.cod_terminal_powershell,
   powershell = nerdfonts.cod_terminal_powershell,
   zsh = nerdfonts.cod_terminal,
+  nvim = nerdfonts.custom_vim,
+  vim = nerdfonts.custom_vim,
+  ssh = nerdfonts.md_ssh,
+  wslhost = nerdfonts.cod_terminal_linux,
 }
 
 local M = {}
@@ -20,14 +24,16 @@ function M.apply_to_config(config)
       :gsub("%.exe$", "")
       :gsub(".-(%w+)$", "%1")
     local user_vars = active_pane.user_vars
-    local hostname = user_vars.WEZTERM_HOSTNAME
-    local prog = (user_vars.WEZTERM_PROG or ""):gsub(" .*", "")
+    local hostname = user_vars.WEZTERM_HOSTNAME or user_vars.WEZTERM_HOST
+    local prog = user_vars.WEZTERM_PROG and user_vars.WEZTERM_PROG ~= "" and (
+      user_vars.WEZTERM_PROG:gsub("^%s*(.*)", "%1"):gsub("%s.*", "")
+    )
+    local running_program = prog or foreground_process_name
 
-    local icon = (prog == "nvim" and nerdfonts.custom_vim)
-      or (hostname == (wezterm.hostname() .. "-wsl") and nerdfonts.cod_terminal_linux)
-      or (user_vars.WEZTERM_IN_TMUX == "1" and nerdfonts.cod_terminal_tmux)
+    local icon =
+      (user_vars.WEZTERM_IN_TMUX == "1" and nerdfonts.cod_terminal_tmux)
       or (hostname and hostname ~= wezterm.hostname() and nerdfonts.md_ssh)
-      or process_name_icons[foreground_process_name]
+      or process_name_icons[running_program]
       or ""
 
     return tab.tab_index + 1
